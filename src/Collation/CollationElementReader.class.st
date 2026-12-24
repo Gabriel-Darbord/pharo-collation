@@ -84,17 +84,8 @@ CollationElementReader >> addNumber: digits [
 	[ start <= digits size ] whileTrue: [
 			[ start < digits size and: [ (digits at: start) = 0 ] ] whileTrue: [ start := start + 1 ].
 			end := start + 253 min: digits size.
-			self addNumericWeight: (end - start + 1 bitShift: 10) + (self
-					 valueOf: digits
-					 from: start
-					 size: 3
-					 upTo: end).
-			start + 3 to: end by: 5 do: [ :each |
-					self addNumericWeight: 1 + (self
-							 valueOf: digits
-							 from: each
-							 size: 5
-							 upTo: end) ].
+			self addNumericWeight: (end - start + 1 bitShift: 6) + (digits at: start).
+			start + 1 to: end by: 4 do: [ :each | self addNumericWeight: 1 + (self valueOf: digits from: each upTo: end) ].
 			start := end + 1 ]
 ]
 
@@ -178,11 +169,11 @@ CollationElementReader >> extend: aContext [
 	context := aContext.
 	next := position + 1.
 	lastClass := 0.
-	[ context next notNil and: [ next <= size and: [ (class := normalizer combiningClassOf: (string basicAt: next)) > 0 ] ] ]
+	[ context next isNotNil and: [ next <= size and: [ (class := normalizer combiningClassOf: (string basicAt: next)) > 0 ] ] ]
 		whileTrue: [
 				| longer |
 				longer := lastClass < class ifTrue: [ context nextAt: (string basicAt: next) ].
-				(longer notNil and: [ longer elements notNil ])
+				(longer isNotNil and: [ longer elements isNotNil ])
 					ifTrue: [
 							context := longer.
 							self moveToPosition: next ]
@@ -391,6 +382,19 @@ CollationElementReader >> valueOf: digits from: start size: length upTo: end [
 	| value |
 	value := 0.
 	start to: start + length - 1 do: [ :each |
+			value := value * 10 + (each <= end
+				          ifTrue: [ digits at: each ]
+				          ifFalse: [ 0 ]) ].
+	^ value
+]
+
+{ #category : 'numbers' }
+CollationElementReader >> valueOf: digits from: start upTo: end [
+	"Four digits. Numbers of the same size compare from the left, so zeros can fill the last piece."
+
+	| value |
+	value := 0.
+	start to: start + 3 do: [ :each |
 			value := value * 10 + (each <= end
 				          ifTrue: [ digits at: each ]
 				          ifFalse: [ 0 ]) ].

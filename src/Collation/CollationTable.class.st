@@ -14,6 +14,7 @@ sharedSize: the number of complex entries that I share with the table I was copi
 implicitWeights: the weights of the characters without an entry.
 scripts: the groups of characters that can change places.
 variableTop: the last primary weight of the elements that are variable when nothing else is said.
+rootWeights: the weights that the root order uses, for its tailorings, once one has needed them.
 "
 Class {
 	#name : 'CollationTable',
@@ -25,7 +26,8 @@ Class {
 		'sharedSize',
 		'implicitWeights',
 		'scripts',
-		'variableTop'
+		'variableTop',
+		'rootWeights'
 	],
 	#pools : [
 		'CollationWeights'
@@ -73,6 +75,17 @@ CollationTable class >> unicode [
 	^ unicode ifNil: [ unicode := self basicNew readTableWithImplicitWeights: CollationImplicitWeights byCodePoint ofUnicode: true ]
 ]
 
+{ #category : 'changing' }
+CollationTable >> compactEntryAt: codePoint [
+	"One element needs no array."
+
+	| entry |
+	entry := self entryAt: codePoint.
+	(entry isNotNil and: [ entry < 0 ]) ifFalse: [ ^ self ].
+	entry := self complexEntryAt: entry.
+	(entry isArray and: [ entry size = 1 ]) ifTrue: [ self entryAt: codePoint putNumber: entry first ]
+]
+
 { #category : 'accessing' }
 CollationTable >> complexEntryAt: aNegativeInteger [
 
@@ -85,7 +98,7 @@ CollationTable >> contextAt: codePoint [
 
 	| entry |
 	entry := self entryAt: codePoint.
-	(entry notNil and: [ entry < 0 ]) ifFalse: [ ^ nil ].
+	(entry isNotNil and: [ entry < 0 ]) ifFalse: [ ^ nil ].
 	entry := self complexEntryAt: entry.
 	^ entry isArray ifFalse: [ entry ]
 ]
@@ -99,6 +112,16 @@ CollationTable >> elementsAt: codePoint [
 	^ entry < 0
 		  ifTrue: [ self complexEntryAt: entry ]
 		  ifFalse: [ { entry } ]
+]
+
+{ #category : 'enumerating' }
+CollationTable >> elementsDo: aBlock [
+
+	pages do: [ :page | page do: [ :entry | entry ifNotNil: [ entry >= 0 ifTrue: [ aBlock value: entry ] ] ] ].
+	complexEntries do: [ :entry |
+			entry isArray
+				ifTrue: [ entry do: aBlock ]
+				ifFalse: [ entry elementsDo: aBlock ] ]
 ]
 
 { #category : 'accessing' }
@@ -117,8 +140,9 @@ CollationTable >> entryAt: codePoint [
 
 { #category : 'changing' }
 CollationTable >> entryAt: codePoint put: elements [
+	"A `CollationTailoring` puts negative numbers in its elements until it has read all the rules."
 
-	elements size = 1
+	(elements size = 1 and: [ elements first >= 0 ])
 		ifTrue: [ self entryAt: codePoint putNumber: elements first ]
 		ifFalse: [ self entryAt: codePoint putComplex: elements ]
 ]
@@ -151,6 +175,20 @@ CollationTable >> implicitElementOf: codePoint [
 CollationTable >> implicitWeights [
 
 	^ implicitWeights
+]
+
+{ #category : 'initialization' }
+CollationTable >> mergeVariantsOf: elements [
+	"See the comment of `CollationWeights`. The letters U+013F and U+0140 are not variants: they have the elements of l with a middle dot after it."
+
+	| result |
+	(elements anySatisfy: [ :each | CollationWeights isVariant: each ]) ifFalse: [ ^ elements ].
+	result := OrderedCollection new.
+	elements do: [ :each |
+			(CollationWeights isVariant: each)
+				ifTrue: [ result addLast: (CollationWeights merge: each into: result removeLast) ]
+				ifFalse: [ result addLast: each ] ].
+	^ result asArray
 ]
 
 { #category : 'changing' }
@@ -235,11 +273,30 @@ CollationTable >> readTableWithImplicitWeights: anImplicitWeights ofUnicode: aBo
 	complexEntries := OrderedCollection new.
 	sharedSize := 0.
 	stream := CollationRootData mappings.
-	self readMappingsFrom: stream do: [ :string :elements | self prefix: '' at: string put: elements ].
+	self readMappingsFrom: stream do: [ :string :elements |
+			self prefix: '' at: string put: ((aBoolean or: [ #( 16r13F 16r140 ) includes: string first asInteger ])
+					 ifTrue: [ elements ]
+					 ifFalse: [ self mergeVariantsOf: elements ]) ].
 	self readMappingsFrom: stream do: [ :string :elements | aBoolean ifTrue: [ self prefix: '' at: string put: elements ] ].
 	self
 		readMappingsFrom: stream
 		do: [ :string :elements | aBoolean ifFalse: [ self prefix: string allButLast at: (string last: 1) put: elements ] ]
+]
+
+{ #category : 'changing' }
+CollationTable >> removeContextAt: codePoint [
+	"The character then has the elements that it has alone."
+
+	(self contextAt: codePoint) ifNotNil: [ :context |
+		context elements
+			ifNil: [ self entryAt: codePoint putNumber: nil ]
+			ifNotNil: [ :elements | self entryAt: codePoint put: elements ] ]
+]
+
+{ #category : 'accessing' }
+CollationTable >> rootWeights [
+
+	^ rootWeights ifNil: [ rootWeights := CollationRootWeights on: self ]
 ]
 
 { #category : 'accessing' }

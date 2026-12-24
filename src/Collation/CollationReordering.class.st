@@ -81,5 +81,5 @@ CollationReordering >> weightOf: primary [
 
 	^ primary <= SeparatorPrimary
 		  ifTrue: [ primary ]
-		  ifFalse: [ ((positions at: (scripts indexAt: primary)) bitShift: 34) + primary ]
+		  ifFalse: [ ((positions at: (scripts indexAt: primary)) bitShift: PrimaryShift) + primary ]
 ]

@@ -48,6 +48,14 @@ CollationContext >> elements: anArray [
 	elements := anArray
 ]
 
+{ #category : 'enumerating' }
+CollationContext >> elementsDo: aBlock [
+
+	elements ifNotNil: [ elements do: aBlock ].
+	next ifNotNil: [ next do: [ :each | each elementsDo: aBlock ] ].
+	prefixes ifNotNil: [ prefixes do: [ :each | each value elementsDo: aBlock ] ]
+]
+
 { #category : 'accessing' }
 CollationContext >> next [
 

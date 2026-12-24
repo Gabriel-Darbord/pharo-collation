@@ -29,6 +29,16 @@ Collator class >> ducet [
 ]
 
 { #category : 'instance creation' }
+Collator class >> forRules: aString [
+	"Answer a collator with the root order and the rules of aString, in the syntax that `CollationRuleParser` describes. A rule that cannot be read is a `CollationRuleError`."
+
+	| tailoring |
+	tailoring := CollationTailoring new.
+	CollationRuleParser parse: aString for: tailoring.
+	^ self on: tailoring finish options: tailoring options
+]
+
+{ #category : 'instance creation' }
 Collator class >> on: aCollationTable options: aCollationOptions [
 
 	^ self basicNew setTable: aCollationTable options: aCollationOptions
@@ -118,7 +128,7 @@ Collator >> quickWeightOf: codePoint [
 	normalizer := CollationNormalizer default.
 	string := normalizer normalize: (String with: (Character value: codePoint)).
 	(string anySatisfy: [ :each |
-		 (table contextAt: each asInteger) notNil or: [ options numeric and: [ (normalizer digitValueOf: each asInteger) notNil ] ] ])
+		 (table contextAt: each asInteger) isNotNil or: [ options numeric and: [ (normalizer digitValueOf: each asInteger) isNotNil ] ] ])
 		ifTrue: [ ^ 0 ].
 	elements := (self readerOn: string) allElements.
 	primaries := elements collect: [ :each | each bitShift: 0 - PrimaryShift ] as: OrderedCollection.
