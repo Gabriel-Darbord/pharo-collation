@@ -54,7 +54,7 @@ CollationElementReader class >> on: aString table: aTable [
 { #category : 'instance creation' }
 CollationElementReader class >> on: aString table: aTable numeric: aBoolean variableTop: aPrimary [
 
-	^ self basicNew
+	^ self new
 		  setString: aString
 		  table: aTable
 		  numeric: aBoolean
@@ -77,16 +77,23 @@ CollationElementReader >> add: element [
 
 { #category : 'numbers' }
 CollationElementReader >> addNumber: digits [
-	"The size has 8 bits, so a longer number is cut in pieces."
+	"The first weight has the size and the first digit. A size of 255 or more has weights of its own, after one that is greater than those of all shorter numbers."
 
-	| start end |
+	| start count sizes |
 	start := 1.
-	[ start <= digits size ] whileTrue: [
-			[ start < digits size and: [ (digits at: start) = 0 ] ] whileTrue: [ start := start + 1 ].
-			end := start + 253 min: digits size.
-			self addNumericWeight: (end - start + 1 bitShift: 6) + (digits at: start).
-			start + 1 to: end by: 4 do: [ :each | self addNumericWeight: 1 + (self valueOf: digits from: each upTo: end) ].
-			start := end + 1 ]
+	[ start < digits size and: [ (digits at: start) = 0 ] ] whileTrue: [ start := start + 1 ].
+	count := digits size - start + 1.
+	count < 255
+		ifTrue: [ self addNumericWeight: (count bitShift: 6) + (digits at: start) ]
+		ifFalse: [
+				sizes := OrderedCollection new.
+				[ count > 0 ] whileTrue: [
+						sizes addFirst: (count bitAnd: 16r1FFF).
+						count := count bitShift: -13 ].
+				self addNumericWeight: (255 bitShift: 6) + sizes size.
+				sizes do: [ :each | self addNumericWeight: 1 + each ].
+				start := start - 1 ].
+	start + 1 to: digits size by: 4 do: [ :each | self addNumericWeight: 1 + (self valueOf: digits from: each upTo: digits size) ]
 ]
 
 { #category : 'numbers' }
@@ -303,6 +310,12 @@ CollationElementReader >> nextTertiary: upperFirst withCase: withCase [
 	^ 0
 ]
 
+{ #category : 'initialization' }
+CollationElementReader >> normalize: aString [
+
+	^ normalizer normalize: aString
+]
+
 { #category : 'accessing' }
 CollationElementReader >> position [
 
@@ -343,7 +356,7 @@ CollationElementReader >> setString: aString table: aTable numeric: aBoolean var
 
 	table := aTable.
 	normalizer := CollationNormalizer default.
-	text := normalizer normalize: aString.
+	text := self normalize: aString.
 	string := text.
 	size := string size.
 	position := 0.

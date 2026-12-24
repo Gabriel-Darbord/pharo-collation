@@ -44,6 +44,13 @@ CollationReordering >> isNone [
 ]
 
 { #category : 'accessing' }
+CollationReordering >> positionOf: primary [
+	"Answer the new place of the group that has this weight."
+
+	^ positions at: (scripts indexAt: primary)
+]
+
+{ #category : 'accessing' }
 CollationReordering >> positions [
 
 	^ positions
@@ -81,5 +88,5 @@ CollationReordering >> weightOf: primary [
 
 	^ primary <= SeparatorPrimary
 		  ifTrue: [ primary ]
-		  ifFalse: [ ((positions at: (scripts indexAt: primary)) bitShift: PrimaryShift) + primary ]
+		  ifFalse: [ ((self positionOf: primary) bitShift: PrimaryShift) + primary ]
 ]

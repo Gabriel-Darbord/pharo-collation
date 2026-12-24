@@ -1,5 +1,41 @@
 "
-I compare and sort strings.
+I sort strings as a language does. I am a sort function of Pharo, so `sorted:` and all that takes a sort block take me.
+
+```smalltalk
+#( 'zebra' 'été' 'Eric' 'eric' 'ete' ) sorted: (Collator forLanguage: 'fr'). ""#('eric' 'Eric' 'ete' 'été' 'zebra')""
+#( 'zebra' 'ärlig' 'arm' ) sorted: (Collator forLanguage: 'sv'). ""#('arm' 'zebra' 'ärlig')""
+#( 'Ärger' 'Affe' 'Adler' ) sorted: (Collator forLanguage: 'de' kind: 'phonebook'). ""#('Adler' 'Ärger' 'Affe')""
+```
+
+`Collator root` is for strings of no language in particular, and `Collator forRules:` for an order of your own:
+
+```smalltalk
+#( 'low' 'high' 'medium' ) sorted: (Collator forRules: '&a < low < medium < high'). ""#('low' 'medium' 'high')""
+```
+
+I also compare two strings, make a key to store, and find a string in a text:
+
+```smalltalk
+| collator |
+collator := (Collator forLanguage: 'fr') strength: #primary; yourself.
+collator collate: 'été' with: 'zebra'. ""-1""
+collator is: 'ÉTÉ' equalTo: 'ete'. ""true""
+(collator keyOf: 'été') < (collator keyOf: 'zebra'). ""true""
+(collator intervalOf: 'ete' in: 'Un été') asArray. ""#(4 5 6)""
+```
+
+My options say what counts. Each collator that somebody asks for has its own:
+
+```smalltalk
+#( 'file10' 'file2' ) sorted: (Collator root numeric: true; yourself). ""#('file2' 'file10')""
+```
+
+table: the `CollationTable` with the weights of the characters.
+options: the `CollationOptions`.
+variableTop: the last primary weight of the punctuation that I shift to the fourth level, or 0.
+reordering: the new places of the scripts.
+quickComparison: what I ask first. It cannot always answer.
+language: the `CollationLanguage` whose rules I follow, or nil.
 "
 Class {
 	#name : 'Collator',
@@ -9,11 +45,8 @@ Class {
 		'options',
 		'variableTop',
 		'reordering',
-		'quickWeights',
-		'language'
-	],
-	#pools : [
-		'CollationWeights'
+		'language',
+		'quickComparison'
 	],
 	#category : 'Collation-Core',
 	#package : 'Collation',
@@ -75,11 +108,39 @@ Collator class >> root [
 	^ self on: CollationTable root options: CollationOptions new
 ]
 
+{ #category : 'comparing' }
+Collator >> = anObject [
+	"Two collators with the same rules, but each with its own table, are not equal."
+
+	^ self class = anObject class and: [ table == anObject table and: [ options = anObject options ] ]
+]
+
+{ #category : 'options' }
+Collator >> backwards: aBoolean [
+	"Say whether the last accent of a string counts first, as in the French of Canada."
+
+	options backwards: aBoolean
+]
+
+{ #category : 'options' }
+Collator >> caseFirst: aSymbol [
+	"Say whether `upper` or `lower` case comes first, before the other differences of the third level, or `off`."
+
+	options caseFirst: aSymbol
+]
+
+{ #category : 'options' }
+Collator >> caseLevel: aBoolean [
+	"Say whether the case counts by itself, after the accents and before the third level. With the strength `primary`, the case then counts and the accents do not."
+
+	options caseLevel: aBoolean
+]
+
 { #category : 'evaluating' }
 Collator >> collate: aString with: anotherString [
 	"Answer -1 when aString comes before anotherString, 1 when it comes after, and 0 when nothing that counts makes them different."
 
-	^ (self quickCollate: aString with: anotherString) ifNil: [
+	^ (quickComparison collate: aString with: anotherString) ifNil: [
 			  (CollationComparison
 				   options: options
 				   reordering: reordering
@@ -87,10 +148,38 @@ Collator >> collate: aString with: anotherString [
 				   right: (self readerOn: anotherString)) result ]
 ]
 
-{ #category : 'private' }
-Collator >> hasQuickWeight: codePoint [
+{ #category : 'comparing' }
+Collator >> hash [
 
-	^ codePoint < quickWeights size and: [ (quickWeights at: codePoint + 1) > 0 ]
+	^ options hash
+]
+
+{ #category : 'searching' }
+Collator >> intervalOf: aString in: aText [
+	"Answer the first place of aText that is equal to aString for me, as an interval of indexes, or nil."
+
+	^ (self searchFor: aString) intervalIn: aText
+]
+
+{ #category : 'searching' }
+Collator >> intervalsOf: aString in: aText [
+	"Answer all the places of aText that are equal to aString for me."
+
+	^ (self searchFor: aString) intervalsIn: aText
+]
+
+{ #category : 'evaluating' }
+Collator >> is: aString equalTo: anotherString [
+	"Answer whether nothing that counts makes the two strings different."
+
+	^ (self collate: aString with: anotherString) = 0
+]
+
+{ #category : 'evaluating' }
+Collator >> keyOf: aString [
+	"Answer a `CollationKey`. The keys of two strings compare as the strings do."
+
+	^ (CollationKeyWriter options: options reordering: reordering reader: (self readerOn: aString)) key
 ]
 
 { #category : 'accessing' }
@@ -106,6 +195,22 @@ Collator >> language: aCollationLanguage [
 	language := aCollationLanguage
 ]
 
+{ #category : 'options' }
+Collator >> maxVariable: aSymbol [
+	"Say what `shifted:` is about: `space`, `punct` with the spaces, `symbol` with both, or `currency` with all three."
+
+	options maxVariable: aSymbol.
+	self readOptions
+]
+
+{ #category : 'options' }
+Collator >> numeric: aBoolean [
+	"Say whether digits count by the value of the number that they write: `file2` before `file10`."
+
+	options numeric: aBoolean.
+	self readOptions
+]
+
 { #category : 'accessing' }
 Collator >> options [
 
@@ -116,18 +221,7 @@ Collator >> options [
 Collator >> options: aCollationOptions [
 
 	options := aCollationOptions.
-	self optionsChanged
-]
-
-{ #category : 'initialization' }
-Collator >> optionsChanged [
-
-	quickWeights := nil.
-	variableTop := options shifted
-		               ifFalse: [ 0 ]
-		               ifTrue: [
-		               options maxVariable ifNil: [ table variableTop ] ifNotNil: [ :name | table scripts lastPrimaryOf: name ] ].
-	reordering := CollationReordering on: table scripts names: options scriptOrder
+	self readOptions
 ]
 
 { #category : 'copying' }
@@ -146,86 +240,89 @@ Collator >> printOn: aStream [
 			language printNameOn: aStream ]
 ]
 
-{ #category : 'private' }
-Collator >> quickCollate: aString with: anotherString [
-	"Answer nil when only the complete comparison can tell. A difference between two frequent characters is enough when no character before them, nor themselves, has anything special."
+{ #category : 'initialization' }
+Collator >> readOptions [
 
-	| weights limit sizes |
-	weights := quickWeights ifNil: [ quickWeights := self readQuickWeights ].
-	limit := weights size.
-	sizes := aString size min: anotherString size.
-	1 to: sizes do: [ :index |
-			| code otherCode weight otherWeight |
-			code := aString basicAt: index.
-			otherCode := anotherString basicAt: index.
-			(code < limit and: [ otherCode < limit ]) ifFalse: [ ^ nil ].
-			weight := weights at: code + 1.
-			otherWeight := weights at: otherCode + 1.
-			(weight = 0 or: [ otherWeight = 0 ]) ifTrue: [ ^ nil ].
-			weight = otherWeight ifFalse: [
-					^ weight < otherWeight
-						  ifTrue: [ -1 ]
-						  ifFalse: [ 1 ] ] ].
-	aString size = anotherString size ifTrue: [ ^ nil ].
-	aString size > sizes
-		ifTrue: [ (self hasQuickWeight: (aString basicAt: sizes + 1)) ifTrue: [ ^ 1 ] ]
-		ifFalse: [ (self hasQuickWeight: (anotherString basicAt: sizes + 1)) ifTrue: [ ^ -1 ] ].
-	^ nil
+	variableTop := options shifted
+		               ifFalse: [ 0 ]
+		               ifTrue: [
+		               options maxVariable ifNil: [ table variableTop ] ifNotNil: [ :name | table scripts lastPrimaryOf: name ] ].
+	reordering := CollationReordering on: table scripts names: options scriptOrder.
+	quickComparison := CollationQuickComparison
+		                   table: table
+		                   reordering: reordering
+		                   numeric: options numeric
+		                   variableTop: variableTop
 ]
 
 { #category : 'private' }
-Collator >> quickWeightOf: codePoint [
-
-	| normalizer string elements primaries |
-	normalizer := CollationNormalizer default.
-	string := normalizer normalize: (String with: (Character value: codePoint)).
-	(string anySatisfy: [ :each |
-		 (table contextAt: each asInteger) isNotNil or: [ options numeric and: [ (normalizer digitValueOf: each asInteger) isNotNil ] ] ])
-		ifTrue: [ ^ 0 ].
-	elements := (self readerOn: string) allElements.
-	primaries := elements collect: [ :each | each bitShift: 0 - PrimaryShift ] as: OrderedCollection.
-	primaries removeAllSuchThat: [ :each | each = 0 ].
-	(primaries size = 1 and: [ (elements first bitAnd: NonPrimaryMask) > 0 ]) ifFalse: [ ^ 0 ].
-	^ reordering weightOf: primaries first
-]
-
-{ #category : 'private' }
-Collator >> readQuickWeights [
-	"Answer the primary weights of the first characters. A weight is 0 when the character has several or none, or when those around it change it."
-
-	^ (0 to: 16r5FF) asArray collect: [ :codePoint | self quickWeightOf: codePoint ]
-]
-
-{ #category : 'evaluating' }
 Collator >> readerOn: aString [
 
-	^ CollationElementReader
+	^ self readerOn: aString class: CollationElementReader
+]
+
+{ #category : 'private' }
+Collator >> readerOn: aString class: aClass [
+
+	^ aClass
 		  on: aString
 		  table: table
 		  numeric: options numeric
 		  variableTop: variableTop
 ]
 
+{ #category : 'options' }
+Collator >> scriptOrder: names [
+	"Give the scripts that come first, by their codes of ISO 15924, such as `Grek`. The groups `space`, `punct`, `symbol`, `currency` and `digit` also have a place, and `others` stands for all that has no name here."
+
+	options scriptOrder: names.
+	self readOptions
+]
+
+{ #category : 'searching' }
+Collator >> searchFor: aString [
+	"Answer a `CollationSearch`, to look for aString in several texts, or for all its places in one."
+
+	^ CollationSearch for: aString collator: self
+]
+
 { #category : 'initialization' }
 Collator >> setTable: aCollationTable options: aCollationOptions [
 
 	table := aCollationTable.
-	options := aCollationOptions.
-	self optionsChanged
+	self options: aCollationOptions
 ]
 
 { #category : 'options' }
 Collator >> shifted: aBoolean [
+	"Say whether spaces and punctuation are ignored. They count only for the strength `quaternary`, after everything else."
 
 	options shifted: aBoolean.
-	self optionsChanged
+	self readOptions
+]
+
+{ #category : 'sorting' }
+Collator >> sorted: aCollection [
+	"Answer an array of the strings of aCollection in order. `aCollection sorted: aCollator` gives the same. I first make the key of each string: this is slower for a list in a Latin alphabet, and many times faster when the quick comparison has no answer, as for Korean, or for numbers by value."
+
+	^ self sorted: aCollection by: [ :each | each ]
+]
+
+{ #category : 'sorting' }
+Collator >> sorted: aCollection by: aBlock [
+	"Answer an array of the objects of aCollection. aBlock, or a selector, gives the string of each. It is asked once for each object."
+
+	| pairs |
+	pairs := aCollection asArray collect: [ :each | (self keyOf: (aBlock value: each)) -> each ].
+	pairs sort: [ :a :b | a key <= b key ].
+	^ pairs collect: [ :each | each value ]
 ]
 
 { #category : 'options' }
 Collator >> strength: aSymbol [
+	"Say which differences count. `primary`: letters. `secondary`: accents too. `tertiary`: case and variants too, the usual strength. `quaternary`: shifted punctuation too. `identical`: all, down to the code points."
 
-	options strength: aSymbol.
-	self optionsChanged
+	options strength: aSymbol
 ]
 
 { #category : 'accessing' }

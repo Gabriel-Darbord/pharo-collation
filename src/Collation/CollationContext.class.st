@@ -36,6 +36,21 @@ CollationContext >> at: aString put: anArray [
 	context elements: anArray
 ]
 
+{ #category : 'testing' }
+CollationContext >> changesOnlyWithMarks [
+	"Answer whether only a mark after the character can lead to other elements."
+
+	^ prefixes isNil and: [ self continuesOnlyWithMarks ]
+]
+
+{ #category : 'testing' }
+CollationContext >> continuesOnlyWithMarks [
+
+	^ next isNil or: [
+			  (next keys allSatisfy: [ :each | (CollationNormalizer default combiningClassOf: each) > 0 ]) and: [
+				  next allSatisfy: [ :each | each continuesOnlyWithMarks ] ] ]
+]
+
 { #category : 'accessing' }
 CollationContext >> elements [
 

@@ -85,6 +85,7 @@ CollationIcuTest >> defaultTimeLimit [
 CollationIcuTest >> does: string follow: previous atLevel: level with: collators [
 	"The level is the first one where the two differ. With a level for the case, the order at a lower strength can be the contrary."
 
+	(self keysAgreeOn: previous and: string for: collators first) ifFalse: [ ^ false ].
 	level = 0 ifTrue: [ ^ (collators first collate: previous with: string) = 0 ].
 	^ (collators first collate: previous with: string) = -1 and: [
 			  ((collators at: level + 1) collate: previous with: string) ~= 0 and: [
@@ -105,6 +106,17 @@ CollationIcuTest >> is: aCollationLanguage at: aPlace [
 					   locale = 'zh'
 						   ifTrue: [ 'pinyin' ]
 						   ifFalse: [ 'standard' ] ]) ]
+]
+
+{ #category : 'helpers' }
+CollationIcuTest >> keysAgreeOn: aString and: anotherString for: aCollator [
+	"Answer whether the keys say the same as the comparison."
+
+	| key otherKey order |
+	key := aCollator keyOf: aString.
+	otherKey := aCollator keyOf: anotherString.
+	order := aCollator collate: aString with: anotherString.
+	^ key < otherKey = (order < 0) and: [ key = otherKey = (order = 0) and: [ key > otherKey = (order > 0) ] ]
 ]
 
 { #category : 'helpers' }
