@@ -129,6 +129,14 @@ CollationRulesTest >> testErrorShowsTheText [
 ]
 
 { #category : 'tests errors' }
+CollationRulesTest >> testErrorsInList [
+
+	self assert: '&x<*a-' failsAt: 7 with: 'no character here'.
+	self assert: '&x<*a-d-g' failsAt: 8 with: 'cannot start another'.
+	self assert: '&x<*bd-f-h' failsAt: 9 with: 'cannot start another'
+]
+
+{ #category : 'tests errors' }
 CollationRulesTest >> testErrorsInPlace [
 	"The rule can be read, but the root order has nothing there."
 
@@ -163,9 +171,14 @@ CollationRulesTest >> testErrorsInReset [
 { #category : 'tests errors' }
 CollationRulesTest >> testErrorsInSets [
 
-	self assert: '[suppressContractions [a-]]' failsAt: 26 with: 'no end'.
-	self assert: '[suppressContractions [z-a]]' failsAt: 26 with: 'ends before'.
-	self assert: '[optimize [ab z-\u0061]]' failsAt: 17 with: 'ends before'.
+	self assert: '[suppressContractions [a-' failsAt: 26 with: 'not a character of a set'.
+	self assert: '[suppressContractions [a-{]]' failsAt: 26 with: 'not a character of a set'.
+	self assert: '[suppressContractions [z-a]]' failsAt: 26 with: 'end after its start'.
+	self assert: '[suppressContractions [a-a]]' failsAt: 26 with: 'end after its start'.
+	self assert: '[optimize [ab z-\u0061]]' failsAt: 17 with: 'end after its start'.
+	self assert: '[suppressContractions [ab-c-e]]' failsAt: 29 with: 'No character starts'.
+	self assert: '[suppressContractions [a-c -b]]' failsAt: 29 with: 'No character starts'.
+	self assert: '[suppressContractions [--a]]' failsAt: 26 with: 'No character starts'.
 	self assert: '[suppressContractions [:Latn:]]' failsAt: 24 with: 'not a character of a set'
 ]
 
@@ -278,6 +291,27 @@ CollationRulesTest >> testPrefix [
 ]
 
 { #category : 'tests order' }
+CollationRulesTest >> testPrefixAndMarks [
+	"The contraction after a prefix is found across another mark only when the first character has a rule of its own after this prefix."
+
+	| acrossMark |
+	acrossMark := 'pc' , (String with: (Character value: 16r323)) , (String with: (Character value: 16r302)).
+	self
+		assert: {
+				'pb'.
+				acrossMark.
+				'pd' }
+		areInOrderWith: '&x<p|\u0109'.
+	self
+		assert: {
+				'pd'.
+				'pc'.
+				acrossMark.
+				'py' }
+		areInOrderWith: '&x<p|c<p|\u0109'
+]
+
+{ #category : 'tests order' }
 CollationRulesTest >> testQuotesAndEscapes [
 
 	self assert: #( 'a' '&' 'b' ) areInOrderWith: '&a<''&'''.
@@ -294,7 +328,18 @@ CollationRulesTest >> testQuotesAndEscapes [
 ]
 
 { #category : 'tests order' }
+CollationRulesTest >> testSpaceInBrackets [
+
+	self assert: (Collator forRules: '[ strength  2 ]') options strength equals: 2.
+	self assert: #( 'a' 'x' 'b' ) areInOrderWith: '&[ before  1 ]b<x'.
+	self assert: '[ ]' failsAt: 1 with: 'no option'
+]
+
+{ #category : 'tests order' }
 CollationRulesTest >> testUnusedContractions [
 
-	self assert: #( 'cx' 'cz' 'h' ) areInOrderWith: '&h<cx [suppressContractions [c]]'
+	self assert: #( 'cx' 'cz' 'h' ) areInOrderWith: '&h<cx [suppressContractions [c]]'.
+	self assert: #( 'cx' 'cz' 'h' ) areInOrderWith: '&h<cx [suppressContractions [a-cx-z]]'.
+	#( '[-c]' '[c-]' '[a-c-]' ) do: [ :set |
+		self assert: #( '-x' '-z' 'cx' 'cz' 'h' ) areInOrderWith: '&h<cx<''-''x [suppressContractions ' , set , ']' ]
 ]

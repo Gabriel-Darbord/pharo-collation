@@ -135,11 +135,12 @@ CollationElementReader >> elements [
 ]
 
 { #category : 'contractions' }
-CollationElementReader >> elementsAfter: aContext [
-	"Go on as long as the text continues a contraction, and take the longest that has elements. Marks further away can still continue it, or make the only one there is: UTS #10, section 7.2, rules S2.1 to S2.1.3. Answer nil when there is none."
+CollationElementReader >> elementsAfter: aContext from: firstMatch [
+	"Go on as long as the text continues a contraction, and take the longest that has elements, or firstMatch. Marks further away can still continue it: UTS #10, section 7.2, rules S2.1 to S2.1.3. Answer nil when there is no match to continue."
 
 	| context longest end |
-	longest := context := aContext.
+	context := aContext.
+	longest := firstMatch.
 	end := position.
 	end + 1 to: size do: [ :next |
 			context := context nextAt: (string basicAt: next).
@@ -152,16 +153,21 @@ CollationElementReader >> elementsAfter: aContext [
 
 { #category : 'contractions' }
 CollationElementReader >> elementsInContext: context [
-	"Answer nil when only a text that is not there has elements."
+	"A character alone is always a match that marks further away can continue, even when it has no elements in the table. After a prefix, it is one only when the prefix and the character have elements. Answer nil when only a text that is not there has elements."
 
 	context prefixes ifNotNil: [ :prefixes |
-		prefixes do: [ :each | (self isAfter: each key) ifTrue: [ (self elementsAfter: each value) ifNotNil: [ :found | ^ found ] ] ] ].
-	^ self elementsAfter: context
+			prefixes do: [ :each |
+					(self isAfter: each key) ifTrue: [
+							| after |
+							after := each value.
+							(self elementsAfter: after from: (after elements ifNotNil: [ after ])) ifNotNil: [ :found | ^ found ] ] ] ].
+	^ self elementsAfter: context from: context
 ]
 
 { #category : 'contractions' }
 CollationElementReader >> elementsOf: context upTo: end [
 
+	context ifNil: [ ^ nil ].
 	position := end.
 	^ (self extend: context) elements
 ]

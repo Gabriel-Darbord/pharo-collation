@@ -199,9 +199,10 @@ CollationRuleParser >> peek [
 CollationRuleParser >> peekWordsAfterBracket [
 	"Answer the text up to the next bracket, with one space between words."
 
-	| end |
+	| end words |
 	end := (position + 1 to: rules size) detect: [ :index | '[]' includes: (rules at: index) ] ifNone: [ rules size + 1 ].
-	^ ' ' join: ((rules copyFrom: position + 1 to: end - 1) splitOn: [ :each | self isSpace: each ]) asArray , #(  )
+	words := (rules copyFrom: position + 1 to: end - 1) splitOn: [ :each | self isSpace: each ].
+	^ ' ' join: (words reject: [ :each | each isEmpty ]) asArray
 ]
 
 { #category : 'accessing' }
@@ -265,6 +266,7 @@ CollationRuleParser >> readCharactersAt: level [
 				| end |
 				end := characters first asInteger.
 				end < last ifTrue: [ self failAt: first with: 'A range ends before it starts' ].
+				(characters size = 1 and: [ self peek = $- ]) ifTrue: [ self failHere: 'The end of a range cannot start another one' ].
 				last + 1 to: end - 1 do: [ :each |
 						self checkListed: each from: first.
 						tailoring relate: each at: level ] ].
@@ -377,7 +379,7 @@ CollationRuleParser >> readReset [
 
 { #category : 'reading options' }
 CollationRuleParser >> readSet [
-	"Read a set of characters, such as [abx-z]. The other forms of a set in Unicode are an error."
+	"Read a set of characters, such as [abx-z]. A sign - at the start or at the end stands for itself. The other forms of a set in Unicode are an error."
 
 	| result last |
 	self peek = $[ ifFalse: [ self failHere: 'A set of characters begins with [' ].
@@ -386,12 +388,13 @@ CollationRuleParser >> readSet [
 	[
 		self skipSpace.
 		self peek = $] ] whileFalse: [
-			(self atEnd or: [ '[&^:{}$' includes: self peek ]) ifTrue: [ self failHere: 'This is not a character of a set' ].
-			(self peek = $- and: [ last isNotNil ])
+			self peek = $-
 				ifTrue: [
 						position := position + 1.
 						self skipSpace.
-						result addAll: (self readSetRangeAfter: last).
+						(result isEmpty or: [ self peek = $] ])
+							ifTrue: [ result add: $- asInteger ]
+							ifFalse: [ result addAll: (self readSetRangeAfter: last) ].
 						last := nil ]
 				ifFalse: [
 						last := self readSetCharacter.
@@ -403,36 +406,37 @@ CollationRuleParser >> readSet [
 { #category : 'reading options' }
 CollationRuleParser >> readSetCharacter [
 
-	^ (self peek = $\
-		   ifTrue: [ self readEscape ]
-		   ifFalse: [ self next ]) asInteger
+	self peek = $\ ifTrue: [ ^ self readEscape asInteger ].
+	(self atEnd or: [ '[]&^:{}$-' includes: self peek ]) ifTrue: [ self failHere: 'This is not a character of a set' ].
+	^ self next asInteger
 ]
 
 { #category : 'reading options' }
 CollationRuleParser >> readSetRangeAfter: first [
-	"Answer the characters of a range that come after its first one."
+	"Answer the characters of a range that come after its first one. first is nil after another range, or after a sign - that stands for itself."
 
 	| place last |
-	(self atEnd or: [ self peek = $] ]) ifTrue: [ self failHere: 'A range has no end' ].
+	first ifNil: [ self failHere: 'No character starts this range' ].
 	place := position.
 	last := self readSetCharacter.
-	last < first ifTrue: [ self failAt: place with: 'The range ends before it begins' ].
+	last > first ifFalse: [ self failAt: place with: 'A range has to end after its start' ].
 	^ first + 1 to: last
 ]
 
 { #category : 'reading options' }
 CollationRuleParser >> readSetting [
 
-	| words name |
+	| words name value |
 	words := self peekWordsAfterBracket.
 	name := words copyUpTo: $ .
 	(#( 'optimize' 'suppressContractions' ) includes: name) ifTrue: [ ^ self readSettingWithSet: name ].
 	words := self readBracketWords.
-	name = 'import' ifTrue: [ ^ self import: (words allButFirst: 7) ].
+	value := (words allButFirst: name size) trimBoth.
+	name = 'import' ifTrue: [ ^ self import: value ].
 	[
 		name = 'reorder'
-			ifTrue: [ tailoring reorder: ((words allButFirst: 7) substrings: ' ') ]
-			ifFalse: [ tailoring options ruleOption: name value: (words allButFirst: name size) trimBoth ] ]
+			ifTrue: [ tailoring reorder: (value substrings: ' ') ]
+			ifFalse: [ tailoring options ruleOption: name value: value ] ]
 		on: CollationOptionError
 		do: [ :error | self fail: (error messageText trimRight: [ :each | each = $. ]) ]
 ]
