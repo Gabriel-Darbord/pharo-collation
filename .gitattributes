@@ -1,0 +1,4 @@
+# Files of the Unicode Consortium, kept byte for byte.
+data/unicode/** -text linguist-vendored
+data/cldr/** -text linguist-vendored
+data/icu/** -text linguist-generated
