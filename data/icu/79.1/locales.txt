@@ -1,0 +1,926 @@
+af af search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+af_NA af search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+af_ZA af search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+agq root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+agq_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ak root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ak_GH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+am am search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+am_ET am search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ar ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_001 ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_AE ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_BH ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_DJ ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_DZ ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_EG ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_EH ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_ER ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_IL ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_IQ ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_JO ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_KM ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_KW ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_LB ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_LY ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_MA ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_MR ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_OM ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_PS ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_QA ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_SA ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_SD ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_SO ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_SS ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_SY ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_TD ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_TN ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+ar_YE ar search=@collation=search searchjl=@collation=search compat=ar@collation=compat emoji=@collation=emoji
+as as search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+as_IN as search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+asa root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+asa_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ast root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ast_ES root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+az az search=az@collation=search searchjl=az@collation=search emoji=@collation=emoji
+az_Cyrl az search=az@collation=search searchjl=az@collation=search emoji=@collation=emoji
+az_Cyrl_AZ az search=az@collation=search searchjl=az@collation=search emoji=@collation=emoji
+az_Latn az search=az@collation=search searchjl=az@collation=search emoji=@collation=emoji
+az_Latn_AZ az search=az@collation=search searchjl=az@collation=search emoji=@collation=emoji
+ba root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ba_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bas root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bas_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+be be search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+be_BY be search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bem root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bem_ZM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bez root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bez_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bg bg search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bg_BG bg search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bgc root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bgc_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bho root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bho_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+blo blo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+blo_BJ blo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bm root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bm_ML root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bn bn traditional=bn@collation=traditional search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bn_BD bn traditional=bn@collation=traditional search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bn_IN bn traditional=bn@collation=traditional search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bo bo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bo_CN bo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bo_IN bo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+br br search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+br_FR br search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+brx root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+brx_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bs bs search=bs@collation=search searchjl=bs@collation=search emoji=@collation=emoji
+bs_Cyrl bs_Cyrl search=bs@collation=search searchjl=bs@collation=search emoji=@collation=emoji
+bs_Cyrl_BA bs_Cyrl search=bs@collation=search searchjl=bs@collation=search emoji=@collation=emoji
+bs_Latn bs search=bs@collation=search searchjl=bs@collation=search emoji=@collation=emoji
+bs_Latn_BA bs search=bs@collation=search searchjl=bs@collation=search emoji=@collation=emoji
+bua root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+bua_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ca root search=ca@collation=search searchjl=ca@collation=search emoji=@collation=emoji
+ca_AD root search=ca@collation=search searchjl=ca@collation=search emoji=@collation=emoji
+ca_ES root search=ca@collation=search searchjl=ca@collation=search emoji=@collation=emoji
+ca_FR root search=ca@collation=search searchjl=ca@collation=search emoji=@collation=emoji
+ca_IT root search=ca@collation=search searchjl=ca@collation=search emoji=@collation=emoji
+ccp root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ccp_BD root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ccp_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ce root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ce_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ceb ceb search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ceb_PH ceb search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cgg root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cgg_UG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+chr chr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+chr_US chr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ckb root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ckb_IQ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ckb_IR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cs cs search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cs_CZ cs search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+csw root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+csw_CA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cv root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cv_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cy cy search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+cy_GB cy search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+da da search=da@collation=search searchjl=da@collation=search emoji=@collation=emoji
+da_DK da search=da@collation=search searchjl=da@collation=search emoji=@collation=emoji
+da_GL da search=da@collation=search searchjl=da@collation=search emoji=@collation=emoji
+dav root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dav_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+de root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+de_AT root phonebook=de_AT@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+de_BE root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+de_CH root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+de_DE root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+de_IT root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+de_LI root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+de_LU root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+dje root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dje_NE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+doi root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+doi_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dsb dsb search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dsb_DE dsb search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dua root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dua_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dyo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dyo_SN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dz root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+dz_BT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ebu root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ebu_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ee ee search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ee_GH ee search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ee_TG ee search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+el el search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+el_CY el search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+el_GR el search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_001 root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_150 root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_AE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_AG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_AI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_AS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_AT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_AU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_BB root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_BE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_BI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_BM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_BS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_BW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_BZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CX root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_CZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_DE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_DG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_DK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_DM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_EE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_ER root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_ES root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_FI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_FJ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_FK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_FM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_FR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GB root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GD root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_GY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_HK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_HU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_ID root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_IE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_IL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_IM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_IO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_JE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_JM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_JP root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_KI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_KN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_KY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_LC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_LR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_LS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_LT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_LV root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MP root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MV root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_MY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_NZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_PW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_RO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_RW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SB root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SD root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SX root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_SZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_TC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_TK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_TO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_TT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_TV root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_UA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_UG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_UM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_US root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_US_POSIX en_US_POSIX search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_VC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_VG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_VI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_VU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_WS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_ZA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_ZM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+en_ZW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+eo eo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+eo_001 eo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+es es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_419 es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_AR es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_BO es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_BR es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_BZ es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_CL es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_CO es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_CR es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_CU es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_DO es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_EA es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_EC es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_ES es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_GQ es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_GT es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_HN es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_IC es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_MX es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_NI es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_PA es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_PE es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_PH es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_PR es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_PY es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_SV es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_US es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_UY es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+es_VE es traditional=es@collation=traditional search=es@collation=search searchjl=es@collation=search emoji=@collation=emoji
+et et search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+et_EE et search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+eu root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+eu_ES root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ewo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ewo_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fa fa search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fa_AF fa_AF search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fa_IR fa search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_BF ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_CM ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_GH ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_GM ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_GN ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_GW ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_LR ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_MR ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_NE ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_NG ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_SL ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Adlm_SN ff_Adlm search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_BF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_GH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_GM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_GN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_GW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_LR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_MR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_NE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_NG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_SL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ff_Latn_SN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fi fi traditional=fi@collation=traditional search=fi@collation=search searchjl=fi@collation=search emoji=@collation=emoji
+fi_FI fi traditional=fi@collation=traditional search=fi@collation=search searchjl=fi@collation=search emoji=@collation=emoji
+fil fil search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fil_PH fil search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fo fo search=fo@collation=search searchjl=fo@collation=search emoji=@collation=emoji
+fo_DK fo search=fo@collation=search searchjl=fo@collation=search emoji=@collation=emoji
+fo_FO fo search=fo@collation=search searchjl=fo@collation=search emoji=@collation=emoji
+fr root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_BE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_BF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_BI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_BJ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_BL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_CA fr_CA search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_CD root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_CF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_CG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_CH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_CI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_DJ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_DZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_FR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_GA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_GF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_GN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_GP root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_GQ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_HT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_KM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_LU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_MA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_MC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_MF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_MG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_ML root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_MQ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_MR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_MU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_NC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_NE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_PF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_PM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_RE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_RW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_SC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_SN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_SY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_TD root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_TG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_TN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_VU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_WF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fr_YT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fur root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fur_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fy fy search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+fy_NL fy search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ga root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ga_GB root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ga_IE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gaa root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gaa_GH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gd root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gd_GB root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gl gl search=gl@collation=search searchjl=gl@collation=search emoji=@collation=emoji
+gl_ES gl search=gl@collation=search searchjl=gl@collation=search emoji=@collation=emoji
+gsw root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gsw_CH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gsw_FR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gsw_LI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gu gu search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gu_IN gu search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+guz root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+guz_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gv root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+gv_IM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ha ha search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ha_GH ha search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ha_NE ha search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ha_NG ha search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+haw haw search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+haw_US haw search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+he he search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+he_IL he search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hi hi search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hi_IN hi search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hi_Latn hi search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hi_Latn_IN hi search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hr hr search=hr@collation=search searchjl=hr@collation=search emoji=@collation=emoji
+hr_BA hr search=hr@collation=search searchjl=hr@collation=search emoji=@collation=emoji
+hr_HR hr search=hr@collation=search searchjl=hr@collation=search emoji=@collation=emoji
+hsb hsb search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hsb_DE hsb search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hu hu search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hu_HU hu search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hy hy search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+hy_AM hy search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ia root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ia_001 root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+id root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+id_ID root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ie root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ie_EE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ig ig search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ig_NG ig search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ii root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ii_CN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+is is search=is@collation=search searchjl=is@collation=search emoji=@collation=emoji
+is_IS is search=is@collation=search searchjl=is@collation=search emoji=@collation=emoji
+it root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+it_CH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+it_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+it_SM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+it_VA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ja ja search=@collation=search searchjl=@collation=search unihan=ja@collation=unihan emoji=@collation=emoji
+ja_JP ja search=@collation=search searchjl=@collation=search unihan=ja@collation=unihan emoji=@collation=emoji
+jgo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+jgo_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+jmc root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+jmc_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+jv root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+jv_ID root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ka ka search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ka_GE ka search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kab root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kab_DZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kam root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kam_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kde root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kde_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kea root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kea_CV root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kgp root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kgp_BR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+khq root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+khq_ML root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ki root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ki_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kk kk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kk_Arab kk_Arab search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kk_Arab_CN kk_Arab search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kk_Cyrl kk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kk_Cyrl_KZ kk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kk_KZ kk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kkj root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kkj_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kl kl search=kl@collation=search searchjl=kl@collation=search emoji=@collation=emoji
+kl_GL kl search=kl@collation=search searchjl=kl@collation=search emoji=@collation=emoji
+kln root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kln_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+km km search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+km_KH km search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kn kn traditional=kn@collation=traditional search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kn_IN kn traditional=kn@collation=traditional search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ko ko search=ko@collation=search searchjl=ko@collation=searchjl unihan=ko@collation=unihan emoji=@collation=emoji
+ko_CN ko search=ko@collation=search searchjl=ko@collation=searchjl unihan=ko@collation=unihan emoji=@collation=emoji
+ko_KP ko search=ko@collation=search searchjl=ko@collation=searchjl unihan=ko@collation=unihan emoji=@collation=emoji
+ko_KR ko search=ko@collation=search searchjl=ko@collation=searchjl unihan=ko@collation=unihan emoji=@collation=emoji
+kok kok search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kok_Deva kok search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kok_Deva_IN kok search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kok_Latn kok search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kok_Latn_IN kok search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ks root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ks_Arab root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ks_Arab_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ks_Deva root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ks_Deva_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ksb root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ksb_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ksf root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ksf_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ksh root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ksh_DE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ku ku search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ku_Latn ku search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ku_Latn_IQ ku search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ku_Latn_SY ku search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ku_Latn_TR ku search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ku_TR ku search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kw root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kw_GB root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Deva root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Deva_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Latn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Latn_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Orya root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Orya_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Telu root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kxv_Telu_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ky ky search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ky_KG ky search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lag root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lag_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lb root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lb_LU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lg root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lg_UG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lij root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lij_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lkt lkt search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lkt_US lkt search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lmo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lmo_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ln ln search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ln_AO ln search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ln_CD ln search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ln_CF ln search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ln_CG ln search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lo lo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lo_LA lo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lrc root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lrc_IQ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lrc_IR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lt lt search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lt_LT lt search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lu root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lu_CD root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+luo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+luo_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+luy root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+luy_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lv lv search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+lv_LV lv search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mai root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mai_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mas root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mas_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mas_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mer root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mer_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mfe root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mfe_MU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mg root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mg_MG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mgh root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mgh_MZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mgo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mgo_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mi root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mi_NZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mk mk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mk_MK mk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ml ml search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ml_IN ml search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mn mn search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mn_MN mn search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mni root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mni_Beng root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mni_Beng_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mr mr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mr_IN mr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ms root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ms_BN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ms_ID root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ms_MY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ms_SG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mt mt search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mt_MT mt search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mua root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mua_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+my my search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+my_MM my search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mzn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mzn_IR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+naq root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+naq_NA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nb no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+nb_NO no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+nb_SJ no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+nd root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nd_ZW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nds root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nds_DE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nds_NL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ne ne search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ne_IN ne search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ne_NP ne search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl_AW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl_BE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl_BQ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl_CW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl_NL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl_SR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nl_SX root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nmg root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nmg_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nn no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+nn_NO no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+nnh root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nnh_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+no no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+nqo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nqo_GN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nso nso search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nso_ZA nso search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nus root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nus_SS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nyn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+nyn_UG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+oc root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+oc_ES root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+oc_FR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+om om search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+om_ET om search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+om_KE om search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+or or search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+or_IN or search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+os root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+os_GE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+os_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pa pa search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pa_Arab pa search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pa_Arab_PK pa search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pa_Guru pa search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pa_Guru_IN pa search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pcm root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pcm_NG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pl pl search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pl_PL pl search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pms root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pms_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+prg root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+prg_PL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ps ps search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ps_AF ps search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ps_PK ps search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_AO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_BR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_CH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_CV root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_GQ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_GW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_LU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_MO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_MZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_PT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_ST root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+pt_TL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+qu root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+qu_BO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+qu_EC root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+qu_PE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+raj root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+raj_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rm root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rm_CH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rn_BI root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ro ro search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ro_MD ro search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ro_RO ro search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rof root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rof_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ru ru search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ru_BY ru search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ru_KG ru search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ru_KZ ru search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ru_MD ru search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ru_RU ru search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ru_UA ru search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rw root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rw_RW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rwk root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+rwk_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sa root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sa_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sah root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sah_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+saq root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+saq_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sat root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sat_Olck root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sat_Olck_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sbp root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sbp_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sc root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sc_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+scn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+scn_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sd root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sd_Arab root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sd_Arab_PK root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sd_Deva root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sd_Deva_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+se se search=se@collation=search searchjl=se@collation=search emoji=@collation=emoji
+se_FI se search=se@collation=search searchjl=se@collation=search emoji=@collation=emoji
+se_NO se search=se@collation=search searchjl=se@collation=search emoji=@collation=emoji
+se_SE se search=se@collation=search searchjl=se@collation=search emoji=@collation=emoji
+seh root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+seh_MZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ses root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ses_ML root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sg root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sg_CF root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shi root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shi_Latn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shi_Latn_MA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shi_Tfng root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shi_Tfng_MA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shn_MM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+shn_TH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+si si search=@collation=search searchjl=@collation=search dictionary=si@collation=dictionary emoji=@collation=emoji
+si_LK si search=@collation=search searchjl=@collation=search dictionary=si@collation=dictionary emoji=@collation=emoji
+sk sk search=sk@collation=search searchjl=sk@collation=search emoji=@collation=emoji
+sk_SK sk search=sk@collation=search searchjl=sk@collation=search emoji=@collation=emoji
+sl sl search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sl_SI sl search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+smn smn search=smn@collation=search searchjl=smn@collation=search emoji=@collation=emoji
+smn_FI smn search=smn@collation=search searchjl=smn@collation=search emoji=@collation=emoji
+sn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sn_ZW root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+so root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+so_DJ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+so_ET root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+so_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+so_SO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sq sq search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sq_AL sq search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sq_MK sq search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sq_XK sq search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr_Cyrl sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr_Cyrl_BA sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr_Cyrl_ME sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr_Cyrl_RS sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr_Cyrl_XK sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr_Latn sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+sr_Latn_BA sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+sr_Latn_ME sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+sr_Latn_RS sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+sr_Latn_XK sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+st root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+st_LS root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+st_ZA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+su root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+su_Latn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+su_Latn_ID root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sv sv traditional=sv@collation=traditional search=sv@collation=search searchjl=sv@collation=search emoji=@collation=emoji
+sv_AX sv traditional=sv@collation=traditional search=sv@collation=search searchjl=sv@collation=search emoji=@collation=emoji
+sv_FI sv traditional=sv@collation=traditional search=sv@collation=search searchjl=sv@collation=search emoji=@collation=emoji
+sv_SE sv traditional=sv@collation=traditional search=sv@collation=search searchjl=sv@collation=search emoji=@collation=emoji
+sw root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sw_CD root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sw_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sw_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sw_UG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+syr root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+syr_IQ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+syr_SY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+szl root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+szl_PL root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ta ta search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ta_IN ta search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ta_LK ta search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ta_MY ta search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ta_SG ta search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+te te search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+te_IN te search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+teo root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+teo_KE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+teo_UG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tg root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tg_TJ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+th th search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+th_TH th search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ti root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ti_ER root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ti_ET root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tk tk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tk_TM tk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tn tn search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tn_BW tn search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tn_ZA tn search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+to to search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+to_TO to search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tok root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tok_001 root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tr tr search=tr@collation=search searchjl=tr@collation=search emoji=@collation=emoji
+tr_CY tr search=tr@collation=search searchjl=tr@collation=search emoji=@collation=emoji
+tr_TR tr search=tr@collation=search searchjl=tr@collation=search emoji=@collation=emoji
+tt root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tt_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+twq root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+twq_NE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tyv root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tyv_RU root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tzm root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+tzm_MA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ug ug search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ug_CN ug search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uk uk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uk_UA uk search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ur ur search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ur_IN ur search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+ur_PK ur search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uz uz search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uz_Arab uz search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uz_Arab_AF uz search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uz_Cyrl uz search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uz_Cyrl_UZ uz search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uz_Latn uz search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+uz_Latn_UZ uz search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vai root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vai_Latn root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vai_Latn_LR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vai_Vaii root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vai_Vaii_LR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vec root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vec_IT root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vi vi traditional=vi@collation=traditional search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vi_VN vi traditional=vi@collation=traditional search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vmw root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vmw_MZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vun root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+vun_TZ root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+wae root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+wae_CH root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+wo wo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+wo_SN wo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xh root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xh_ZA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xnr root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xnr_IN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xog root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xog_UG root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yav root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yav_CM root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yi yi search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yi_UA yi search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yo yo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yo_BJ yo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yo_NG yo search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yrl root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yrl_BR root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yrl_CO root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yrl_VE root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yue zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+yue_Hans zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+yue_Hans_CN zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+yue_Hant zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+yue_Hant_CN zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+yue_Hant_HK zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+yue_Hant_MO zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+za root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+za_CN root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+zgh root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+zgh_MA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+zh zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hans zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hans_CN zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hans_HK zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hans_MO zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hans_MY zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hans_SG zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hant zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hant_HK zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hant_MO zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hant_MY zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Hant_TW zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zu root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+zu_ZA root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+de_CH_1996 root phonebook=de@collation=phonebook search=de@collation=search searchjl=de@collation=search emoji=@collation=emoji
+in root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+iw he search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+kk_CN kk_Arab search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+mo ro search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+no_NO no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+nor no search=no@collation=search searchjl=no@collation=search emoji=@collation=emoji
+sh sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+sh_BA sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+sr_BA sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+sr_ME sr_Latn search=sr_Latn@collation=search searchjl=sr_Latn@collation=search emoji=@collation=emoji
+sr_RS sr search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xx root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+xx_YY root search=@collation=search searchjl=@collation=search emoji=@collation=emoji
+yue_CN zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+yue_HK zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_HK zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_Latn zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_SG zh search=@collation=search searchjl=@collation=search stroke=zh@collation=stroke standard=root zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji
+zh_TW zh@collation=stroke search=@collation=search searchjl=@collation=search standard=root pinyin=zh zhuyin=zh@collation=zhuyin unihan=zh@collation=unihan emoji=@collation=emoji

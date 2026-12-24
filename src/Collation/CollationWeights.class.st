@@ -124,7 +124,7 @@ CollationWeights class >> isUppercaseTertiary: tertiary [
 	^ (tertiary between: 16r08 and: 16r0C) or: [ #( 16r0E 16r11 16r12 16r1D ) includes: tertiary ]
 ]
 
-{ #category : 'class initialization' }
+{ #category : 'weights' }
 CollationWeights class >> isVariant: element [
 	"Answer whether the table of Unicode uses this element only to tell apart two variants of a character. It follows an element with a primary weight."
 
@@ -133,7 +133,7 @@ CollationWeights class >> isVariant: element [
 		  and: LastSecondary
 ]
 
-{ #category : 'class initialization' }
+{ #category : 'weights' }
 CollationWeights class >> merge: variant into: element [
 	"Answer one element for a character and what makes it a variant."
 
@@ -143,14 +143,14 @@ CollationWeights class >> merge: variant into: element [
 	^ (element bitAnd: SecondaryMask bitInvert) + (secondary bitShift: SecondaryShift)
 ]
 
-{ #category : 'class initialization' }
+{ #category : 'weights' }
 CollationWeights class >> primary: primary [
 	"Answer an element with this primary weight, and the weights that most characters have at the other levels."
 
 	^ (primary bitShift: PrimaryShift) + CommonTail
 ]
 
-{ #category : 'class initialization' }
+{ #category : 'weights' }
 CollationWeights class >> primary: primary secondary: secondary case: case tertiary: tertiary quaternary: quaternary [
 
 	^ (primary bitShift: PrimaryShift) + (secondary bitShift: SecondaryShift) + (case bitShift: CaseShift)
@@ -158,18 +158,6 @@ CollationWeights class >> primary: primary secondary: secondary case: case terti
 ]
 
 { #category : 'weights' }
-CollationWeights class >> primary: primary secondary: secondary tertiary: tertiary [
-	"The case follows from the tertiary weight, when the table of Unicode gives it."
-
-	^ self
-		  primary: primary
-		  secondary: secondary
-		  case: 0
-		  tertiary: tertiary
-		  quaternary: 0
-]
-
-{ #category : 'class initialization' }
 CollationWeights class >> primary: primary unicodeSecondary: secondary tertiary: tertiary [
 	"Answer the element for weights as the table of Unicode writes them. Its secondary weights go from 16r20 to 16r127, its tertiary weights from 2 to 16r1F."
 
@@ -185,7 +173,7 @@ CollationWeights class >> primary: primary unicodeSecondary: secondary tertiary:
 		  quaternary: 0
 ]
 
-{ #category : 'class initialization' }
+{ #category : 'weights' }
 CollationWeights class >> primaryOfRank: anInteger [
 
 	^ anInteger bitShift: RankShift

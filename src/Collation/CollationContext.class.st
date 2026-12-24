@@ -102,11 +102,3 @@ CollationContext >> prefixes [
 
 	^ prefixes
 ]
-
-{ #category : 'changing' }
-CollationContext >> removeContractions [
-	"Keep only the elements of the character itself."
-
-	next := nil.
-	prefixes ifNotNil: [ prefixes do: [ :each | each value removeContractions ] ]
-]

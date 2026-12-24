@@ -363,29 +363,9 @@ CollationElementReader >> store: element [
 ]
 
 { #category : 'accessing' }
-CollationElementReader >> string [
-	"The text in the normalization form D."
-
-	^ string
-]
-
-{ #category : 'accessing' }
 CollationElementReader >> text [
 
 	^ text
-]
-
-{ #category : 'numbers' }
-CollationElementReader >> valueOf: digits from: start size: length upTo: end [
-	"Numbers of the same size compare from the left, so zeros can fill the last piece."
-
-	| value |
-	value := 0.
-	start to: start + length - 1 do: [ :each |
-			value := value * 10 + (each <= end
-				          ifTrue: [ digits at: each ]
-				          ifFalse: [ 0 ]) ].
-	^ value
 ]
 
 { #category : 'numbers' }

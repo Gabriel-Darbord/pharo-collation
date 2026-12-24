@@ -124,10 +124,10 @@ static void openList(void) {
 	} else {
 		collator = ucol_open(source, &status);
 		check(status, source);
-		/* A kind that ICU does not have would give another order in silence. */
+		/* Right for a language whose file has no rules. For another one, ICU does
+		   not have the kind, and would sort in another order in silence. */
 		if (status == U_USING_DEFAULT_WARNING && strcmp(source, "root"))
-			fprintf(stderr, "warning: %s gives %s\n", source,
-				ucol_getLocaleByType(collator, ULOC_VALID_LOCALE, &status));
+			fprintf(stderr, "%s has the root order in ICU\n", source);
 	}
 	status = U_ZERO_ERROR;
 	ucol_setAttribute(collator, UCOL_NORMALIZATION_MODE, UCOL_ON, &status);

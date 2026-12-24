@@ -9,7 +9,8 @@ Class {
 		'options',
 		'variableTop',
 		'reordering',
-		'quickWeights'
+		'quickWeights',
+		'language'
 	],
 	#pools : [
 		'CollationWeights'
@@ -26,6 +27,20 @@ Collator class >> ducet [
 	^ self on: CollationTable ducet options: (CollationOptions new
 			   shifted: true;
 			   yourself)
+]
+
+{ #category : 'instance creation' }
+Collator class >> forLanguage: aTag [
+	"Answer a collator with the order of a language, such as 'fr', 'zh-Hant' or 'de-AT'. The tag is one of BCP 47. It can also give the kind of order and the options: 'de-u-co-phonebk', 'fr-u-kn-true'. A language that has no rules of its own takes those of its parent, and at the end the root order, as CLDR says."
+
+	^ self forLanguage: aTag kind: nil
+]
+
+{ #category : 'instance creation' }
+Collator class >> forLanguage: aTag kind: aKind [
+	"Answer a collator with another order of a language, such as 'phonebook' for 'de' or 'stroke' for 'zh'. A language without this kind has its usual order."
+
+	^ (CollationRuleSource current languageFor: aTag kind: aKind) collator
 ]
 
 { #category : 'instance creation' }
@@ -49,7 +64,8 @@ Collator class >> resetTables [
 	"Read the tables again when a collator next asks for them."
 
 	CollationTable reset.
-	CollationNormalizer reset
+	CollationNormalizer reset.
+	CollationRuleSource allSubclassesDo: [ :each | each reset ]
 ]
 
 { #category : 'instance creation' }
@@ -78,9 +94,29 @@ Collator >> hasQuickWeight: codePoint [
 ]
 
 { #category : 'accessing' }
+Collator >> language [
+	"Answer the `CollationLanguage` whose rules I follow, or nil when I was not made for a language."
+
+	^ language
+]
+
+{ #category : 'accessing' }
+Collator >> language: aCollationLanguage [
+
+	language := aCollationLanguage
+]
+
+{ #category : 'accessing' }
 Collator >> options [
 
 	^ options
+]
+
+{ #category : 'accessing' }
+Collator >> options: aCollationOptions [
+
+	options := aCollationOptions.
+	self optionsChanged
 ]
 
 { #category : 'initialization' }
@@ -92,6 +128,22 @@ Collator >> optionsChanged [
 		               ifTrue: [
 		               options maxVariable ifNil: [ table variableTop ] ifNotNil: [ :name | table scripts lastPrimaryOf: name ] ].
 	reordering := CollationReordering on: table scripts names: options scriptOrder
+]
+
+{ #category : 'copying' }
+Collator >> postCopy [
+
+	super postCopy.
+	options := options copy
+]
+
+{ #category : 'printing' }
+Collator >> printOn: aStream [
+
+	super printOn: aStream.
+	language ifNotNil: [
+			aStream nextPutAll: ' of '.
+			language printNameOn: aStream ]
 ]
 
 { #category : 'private' }

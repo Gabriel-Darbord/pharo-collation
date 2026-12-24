@@ -51,7 +51,7 @@ CollationTable class >> ducet [
 				           yourself ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'class initialization' }
 CollationTable class >> reset [
 
 	root := nil.
@@ -66,13 +66,6 @@ CollationTable class >> root [
 			  root := self basicNew
 				          readTableWithImplicitWeights: CollationImplicitWeights byRadical ofUnicode: false;
 				          yourself ]
-]
-
-{ #category : 'accessing' }
-CollationTable class >> unicode [
-	"The default table of the Unicode Collation Algorithm."
-
-	^ unicode ifNil: [ unicode := self basicNew readTableWithImplicitWeights: CollationImplicitWeights byCodePoint ofUnicode: true ]
 ]
 
 { #category : 'changing' }

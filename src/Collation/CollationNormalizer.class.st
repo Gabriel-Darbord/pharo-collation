@@ -35,7 +35,7 @@ CollationNormalizer class >> default [
 	^ default ifNil: [ default := self basicNew readFrom: CollationRootData normalization ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'class initialization' }
 CollationNormalizer class >> reset [
 
 	default := nil

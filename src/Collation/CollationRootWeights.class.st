@@ -49,20 +49,6 @@ CollationRootWeights >> lastMark [
 	^ self elementOf: (weights at: 0) last
 ]
 
-{ #category : 'accessing' }
-CollationRootWeights >> lastTertiaryOf: primary [
-
-	^ (self tertiariesOf: primary) last
-]
-
-{ #category : 'private' }
-CollationRootWeights >> mark: aBlock last: aBoolean [
-
-	^ aBoolean
-		  ifTrue: [ marks reversed detect: aBlock ifNone: nil ]
-		  ifFalse: [ marks detect: aBlock ifNone: nil ]
-]
-
 { #category : 'weights after' }
 CollationRootWeights >> primaryAfter: primary [
 	"Answer the next weight that a character can have."
@@ -142,12 +128,6 @@ CollationRootWeights >> setTable: aCollationTable [
 				ifFalse: [ pair = common ifFalse: [ (weights at: primary ifAbsentPut: [ Set with: common ]) add: pair ] ] ].
 	weights := weights collect: [ :each |
 		           each asArray sort: [ :a :b | a first < b first or: [ a first = b first and: [ a second <= b second ] ] ] ]
-]
-
-{ #category : 'private' }
-CollationRootWeights >> tertiariesOf: primary [
-
-	^ tertiaries at: primary ifAbsent: [ { CommonTertiary } ]
 ]
 
 { #category : 'weights after' }

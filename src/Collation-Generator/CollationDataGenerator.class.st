@@ -165,16 +165,23 @@ CollationDataGenerator >> fractionalLines [
 { #category : 'generating' }
 CollationDataGenerator >> generate [
 
-	self readTable.
-	self
-		compile: #packedImplicitWeights value: self implicitWeights packed;
-		compile: #packedMappings value: self mappings packed;
-		compile: #packedNormalization value: self normalization packed;
-		compile: #packedRadicalOrder value: self radicalOrder packed;
-		compile: #packedScripts value: self scripts packed;
-		compile: #unicodeVersion value: unicode basename;
-		compile: #cldrVersion value: cldr basename.
+	self generatedValues do: [ :each | self compile: each key value: each value ].
 	Collator resetTables
+]
+
+{ #category : 'generating' }
+CollationDataGenerator >> generatedValues [
+	"Answer associations of a selector of `CollationRootData` and the string that its method answers."
+
+	self readTable.
+	^ {
+		  (#packedImplicitWeights -> self implicitWeights packed).
+		  (#packedMappings -> self mappings packed).
+		  (#packedNormalization -> self normalization packed).
+		  (#packedRadicalOrder -> self radicalOrder packed).
+		  (#packedScripts -> self scripts packed).
+		  (#unicodeVersion -> unicode basename).
+		  (#cldrVersion -> cldr basename) }
 ]
 
 { #category : 'implicit weights' }

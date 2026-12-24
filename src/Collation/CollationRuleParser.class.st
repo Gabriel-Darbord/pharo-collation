@@ -470,22 +470,6 @@ CollationRuleParser >> readText [
 	^ result
 ]
 
-{ #category : 'reading rules' }
-CollationRuleParser >> relate: codePoint at: level [
-
-	| string |
-	string := String with: (Character value: codePoint).
-	((codePoint between: 16rD800 and: 16rDFFF) or: [ codePoint between: 16rFFFD and: 16rFFFF ]) ifTrue: [
-		self failHere: 'A range has a character that no rule can move' ].
-	((CollationNormalizer default normalize: string) == string and: [ (self beginsWithMark: string) not ]) ifFalse: [
-		self failHere: 'A list has a mark, or a character that can be decomposed' ].
-	tailoring
-		relateAt: level
-		prefix: ''
-		string: string
-		extension: ''
-]
-
 { #category : 'initialization' }
 CollationRuleParser >> setRules: aString tailoring: aTailoring source: aTag [
 
