@@ -132,8 +132,16 @@ text copyFrom: place first to: place last. "'ÉTÉ'"
 (collator intervalsOf: 'les' in: text) size. "2"
 ```
 
-A place never cuts a letter from its marks. It does not cut what the
+A place never cuts a letter from its accents, or from any other mark without a
+primary weight, such as the anusvara of Devanagari. It does not cut what the
 language takes as one letter: in Slovak, `h` is not found in `ch`.
+
+Some marks have the primary weight of a letter: most vowel signs of the scripts
+of India, for example. A place can end before such a mark, as in ICU. A place
+begins with a mark only where the text begins with it.
+
+Each call reads the text from its beginning. To find all the places, use
+`intervalsOf:in:`.
 
 To look for the same string in many texts, keep the search:
 

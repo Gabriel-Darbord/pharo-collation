@@ -81,6 +81,20 @@ CollationLanguagesTest >> testCollatorsAreIndependent [
 	self assert: (Collator forLanguage: 'fr') options strength equals: 3
 ]
 
+{ #category : 'tests rules' }
+CollationLanguagesTest >> testErrorsInImport [
+	"A name that is no language tag is an error of the rules, with its place."
+
+	{
+		('&a<b [import de--AT]' -> 'de--AT is no language tag').
+		('&a<b [import de-AT-CH]' -> 'de-AT-CH is no language tag').
+		('&a<b [import de-u-co-nothing]' -> 'No rules have the name').
+		('&a<b [import ]' -> 'missing') } do: [ :each |
+			self should: [ Collator forRules: each key ] raise: CollationRuleError withExceptionDo: [ :error |
+					self assert: error place position equals: 6.
+					self assert: (error messageText includesSubstring: each value) ] ]
+]
+
 { #category : 'tests order' }
 CollationLanguagesTest >> testFrench [
 

@@ -136,11 +136,10 @@ CollationElementReader >> elements [
 
 { #category : 'contractions' }
 CollationElementReader >> elementsAfter: aContext [
-	"Go on as long as the text continues a contraction, and take the longest that has elements. Marks further away can still continue it: UTS #10, section 7.2, rules S2.1 to S2.1.3."
+	"Go on as long as the text continues a contraction, and take the longest that has elements. Marks further away can still continue it, or make the only one there is: UTS #10, section 7.2, rules S2.1 to S2.1.3. Answer nil when there is none."
 
 	| context longest end |
-	context := aContext.
-	longest := context elements ifNotNil: [ context ].
+	longest := context := aContext.
 	end := position.
 	end + 1 to: size do: [ :next |
 			context := context nextAt: (string basicAt: next).
@@ -163,7 +162,6 @@ CollationElementReader >> elementsInContext: context [
 { #category : 'contractions' }
 CollationElementReader >> elementsOf: context upTo: end [
 
-	context ifNil: [ ^ nil ].
 	position := end.
 	^ (self extend: context) elements
 ]

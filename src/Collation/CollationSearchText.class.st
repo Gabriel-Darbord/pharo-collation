@@ -1,15 +1,19 @@
 "
 I read a text for a `CollationSearch`, and remember where each weight comes from.
 
-I read the text in units: a character, a letter with the marks that change its weights, a contraction, or a number. A place in the text can begin or end between two units, if the second one does not begin with a mark.
+I read the text in units: a character, a letter with the marks that change its weights, a contraction, or a number. A place in the text begins and ends between two units.
 
+A place does not end before a mark without a primary weight, such as an accent, or inside a Hangul syllable. It can end before a mark that has the primary weight of a letter, such as a vowel sign of Devanagari. It begins with no mark at all, except where the text begins.
+
+source: the text as it was given.
 mask: the bits of an element that count.
-positions: for each character of the normalized text, its index in the text as it was given.
+positions: for each character of the normalized text, its index in the source.
 weights: the elements that count, with only the bits that count.
 units: for each weight, the number of its unit.
-starts: for each unit, the first index in the text as it was given.
+starts: for each unit, the first index in the source.
 ends: for each unit, the last index.
-boundaries: for each unit, whether a place can begin there.
+boundaries: for each unit, whether a place can end before it.
+firstElement: the first element of the unit that I read, before the options change it, or nil.
 "
 Class {
 	#name : 'CollationSearchText',
@@ -21,7 +25,9 @@ Class {
 		'units',
 		'starts',
 		'ends',
-		'boundaries'
+		'boundaries',
+		'firstElement',
+		'source'
 	],
 	#pools : [
 		'CollationWeights'
@@ -31,11 +37,24 @@ Class {
 	#tag : 'Core'
 }
 
+{ #category : 'reading' }
+CollationSearchText >> add: element [
+
+	firstElement ifNil: [ firstElement := element ].
+	super add: element
+]
+
 { #category : 'accessing' }
 CollationSearchText >> allWeights [
 
 	[ self readUnit ] whileTrue.
 	^ weights asArray
+]
+
+{ #category : 'places' }
+CollationSearchText >> canBeginAt: unit [
+
+	^ unit = 1 or: [ (boundaries at: unit) and: [ (self isMark: (source at: (starts at: unit)) asInteger) not ] ]
 ]
 
 { #category : 'testing' }
@@ -63,7 +82,7 @@ CollationSearchText >> intervalFrom: first to: last [
 
 	| firstUnit lastUnit |
 	firstUnit := units at: first.
-	((boundaries at: firstUnit) and: [ first = 1 or: [ (units at: first - 1) < firstUnit ] ]) ifFalse: [ ^ nil ].
+	((first = 1 or: [ (units at: first - 1) < firstUnit ]) and: [ self canBeginAt: firstUnit ]) ifFalse: [ ^ nil ].
 	lastUnit := units at: last.
 	[ self isBoundaryAfter: lastUnit ] whileFalse: [ lastUnit := lastUnit + 1 ].
 	(weights size > last and: [ (units at: last + 1) <= lastUnit ]) ifTrue: [ ^ nil ].
@@ -78,12 +97,17 @@ CollationSearchText >> isBoundaryAfter: unit [
 
 { #category : 'reading' }
 CollationSearchText >> isContinuation: codePoint [
-	"Answer whether the character belongs to the one before it: a mark, a vowel or a final consonant of a Hangul syllable, a joiner or a variation selector."
+	"Answer whether the unit that I read, which begins with this character, belongs to the one before it: a mark without a primary weight, or a vowel or a final consonant of a Hangul syllable."
 
-	^ (normalizer combiningClassOf: codePoint) > 0 or: [
-			  codePoint >= 16r1160 and: [
-					  codePoint <= 16r11FF or: [
-						  codePoint = 16r200D or: [ (codePoint between: 16rFE00 and: 16rFE0F) or: [ codePoint between: 16rE0100 and: 16rE01EF ] ] ] ] ]
+	((codePoint between: 16r1160 and: 16r11FF) or: [ codePoint between: 16rD7B0 and: 16rD7FF ]) ifTrue: [ ^ true ].
+	^ firstElement ifNil: [ self isMark: codePoint ] ifNotNil: [ :element | element <= NonPrimaryMask ]
+]
+
+{ #category : 'testing' }
+CollationSearchText >> isMark: codePoint [
+
+	CollationRootData marks pairsDo: [ :first :last | codePoint <= last ifTrue: [ ^ codePoint >= first ] ].
+	^ false
 ]
 
 { #category : 'accessing' }
@@ -95,15 +119,18 @@ CollationSearchText >> mask: anInteger [
 { #category : 'contractions' }
 CollationSearchText >> moveToPosition: markIndex [
 
-	| place |
+	| place textIndex |
 	place := position + 1.
 	super moveToPosition: markIndex.
-	positions add: (positions removeAt: markIndex) beforeIndex: place
+	textIndex := positions at: markIndex.
+	markIndex to: place + 1 by: -1 do: [ :each | positions at: each put: (positions at: each - 1) ].
+	positions at: place put: textIndex
 ]
 
 { #category : 'initialization' }
 CollationSearchText >> normalize: aString [
 
+	source := aString.
 	positions := OrderedCollection new: aString size.
 	^ normalizer normalize: aString positionsIn: positions
 ]
@@ -115,12 +142,13 @@ CollationSearchText >> readUnit [
 	| start first last |
 	start := position + 1.
 	count := 0.
+	firstElement := nil.
 	self fetch ifFalse: [ ^ false ].
 	first := last := positions at: start.
 	start + 1 to: position do: [ :each |
 			first := first min: (positions at: each).
 			last := last max: (positions at: each) ].
-	boundaries add: ((self isContinuation: (string basicAt: start)) not and: [ ends isEmpty or: [ first > ends last ] ]).
+	boundaries add: (ends isEmpty or: [ first > ends last and: [ (self isContinuation: (string basicAt: start)) not ] ]).
 	starts add: first.
 	ends add: last.
 	1 to: count do: [ :each |

@@ -111,8 +111,20 @@ CollationDataGenerator >> codePointsIn: aString [
 	^ (aString substrings: ' ') collect: [ :each | Character value: (Integer readFrom: each base: 16) ] as: WideString
 ]
 
+{ #category : 'reading' }
+CollationDataGenerator >> codePointsWithProperty: aString [
+	"Answer the sorted characters that have this property in PropList.txt."
+
+	| result |
+	result := OrderedCollection new.
+	(self linesOf: unicode / 'ucd' / 'PropList.txt') do: [ :line |
+		(line copyAfter: $;) trimBoth = aString ifTrue: [ result addAll: (self rangeIn: (line copyUpTo: $;)) ] ].
+	^ result asArray sort
+]
+
 { #category : 'generating' }
-CollationDataGenerator >> compile: selector value: aString [
+CollationDataGenerator >> compile: selector value: aValue [
+	"The value is a string, or an array of numbers."
 
 	CollationRootData class
 		compile: (String streamContents: [ :stream |
@@ -125,7 +137,7 @@ CollationDataGenerator >> compile: selector value: aString [
 						 cr;
 						 tab;
 						 nextPutAll: '^ ';
-						 print: aString ])
+						 print: aValue ])
 		classified: 'generated data'
 ]
 
@@ -171,10 +183,11 @@ CollationDataGenerator >> generate [
 
 { #category : 'generating' }
 CollationDataGenerator >> generatedValues [
-	"Answer associations of a selector of `CollationRootData` and the string that its method answers."
+	"Answer associations of a selector of `CollationRootData` and the value that its method answers."
 
 	self readTable.
 	^ {
+		  (#marks -> self marks).
 		  (#packedImplicitWeights -> self implicitWeights packed).
 		  (#packedMappings -> self mappings packed).
 		  (#packedNormalization -> self normalization packed).
@@ -276,6 +289,21 @@ CollationDataGenerator >> mappingsWithPrefix [
 			  first := self codePointsIn: parts first.
 			  string := first , (self codePointsIn: parts second).
 			  string -> ((elementsOf at: string) allButFirst: (elementsOf at: first) size) ]
+]
+
+{ #category : 'other data' }
+CollationDataGenerator >> marks [
+	"Answer the first and the last character of each range of marks. The characters that Unicode treats as marks, and the joiner U+200D, are marks too."
+
+	| marks |
+	marks := (self readCharacters select: [ :fields | fields third first = $M ]) keys asSet.
+	marks
+		addAll: (self codePointsWithProperty: 'Other_Grapheme_Extend');
+		add: 16r200D.
+	^ (self runsOf: marks asArray sort) flatCollect: [ :run |
+			  {
+				  run first.
+				  run last } ]
 ]
 
 { #category : 'other data' }
@@ -537,11 +565,7 @@ CollationDataGenerator >> siniformRanges [
 { #category : 'implicit weights' }
 CollationDataGenerator >> unifiedIdeographs [
 
-	| result |
-	result := OrderedCollection new.
-	(self linesOf: unicode / 'ucd' / 'PropList.txt') do: [ :line |
-		(line endsWith: 'Unified_Ideograph') ifTrue: [ result addAll: (self rangeIn: (line copyUpTo: $;)) ] ].
-	^ result asArray sort
+	^ self codePointsWithProperty: 'Unified_Ideograph'
 ]
 
 { #category : 'other data' }

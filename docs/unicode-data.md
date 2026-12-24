@@ -22,14 +22,15 @@ An image that uses this project needs none of them.
 ## What the generator writes
 
 - `CollationDataGenerator` writes `CollationRootData`: the weights, the
-  decompositions, the groups that can change places, and the ranges of the
-  characters that get a made weight.
+  decompositions, the groups that can change places, the ranges of the
+  characters that get a made weight, and the ranges of the marks.
 - `CollationLanguagesGenerator` writes `CollationLanguageData`: the rules of
   each language and what is needed to find a language by its name.
 
 The data is a string in a method: numbers written one after another,
-compressed with gzip, in base64. [Speed and size](performance.md) gives the size
-in the image and the time to load.
+compressed with gzip, in base64. Only the ranges of the marks are plain numbers.
+[Speed and size](performance.md) gives the size in the image and the time to
+load.
 
 This makes all of it again, in an image that has the group `Generator`:
 

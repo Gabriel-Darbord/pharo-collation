@@ -9,7 +9,7 @@ search := collator searchFor: 'ete'.
 (search intervalsIn: 'Un bel été, des ÉTÉS') size. ""2""
 ```
 
-I answer the place in the text as it was given, not in one of its normalization forms. A place never cuts a letter from its marks, and never cuts what the language takes as one letter: `h` is not in `ch` in Slovak.
+I answer the place in the text as it was given, not in one of its normalization forms. A place never cuts a letter from its accents or from the other marks without a primary weight, and never cuts what the language takes as one letter: `h` is not in `ch` in Slovak.
 
 string: the string to find.
 mask: the bits of an element that count for the options of the collator.
@@ -47,7 +47,7 @@ CollationSearch >> intervalIn: aString [
 
 { #category : 'searching' }
 CollationSearch >> intervalIn: aString startingAt: anIndex [
-	"Answer the first place that begins at anIndex or after it, or nil."
+	"Answer the first place that begins at anIndex or after it, or nil. Each call reads aString from its beginning: `intervalsIn:` finds all the places in one reading."
 
 	self intervalsIn: aString startingAt: anIndex do: [ :interval | ^ interval ].
 	^ nil
@@ -62,7 +62,7 @@ CollationSearch >> intervalsIn: aString [
 
 { #category : 'searching' }
 CollationSearch >> intervalsIn: aString startingAt: anIndex do: aBlock [
-	"The text is read only as far as aBlock lets me go. A string that has no weight is nowhere."
+	"The whole text is normalized first. Then its weights are read only as far as aBlock lets me go. A string that has no weight is nowhere."
 
 	| text place |
 	pattern ifEmpty: [ ^ self ].

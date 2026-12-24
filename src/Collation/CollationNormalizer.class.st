@@ -188,7 +188,10 @@ CollationNormalizer >> put: codePoint in: aString after: size from: index positi
 					aString basicAt: place put: (aString basicAt: place - 1).
 					place := place - 1 ] ].
 	aString basicAt: place put: codePoint.
-	positions ifNotNil: [ positions add: index beforeIndex: place ]
+	positions ifNotNil: [
+			positions add: index.
+			size to: place by: -1 do: [ :each | positions at: each + 1 put: (positions at: each) ].
+			positions at: place put: index ]
 ]
 
 { #category : 'initialization' }

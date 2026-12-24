@@ -118,7 +118,10 @@ CollationRuleParser >> failHere: aString [
 CollationRuleParser >> import: aTag [
 
 	| imported |
-	imported := CollationRuleSource current rulesForImport: aTag ifAbsent: [ self fail: 'No rules have the name {1}' with: aTag ].
+	aTag ifEmpty: [ self fail: 'The name of the rules to import is missing' ].
+	imported := [ CollationRuleSource current rulesForImport: aTag ifAbsent: [ self fail: 'No rules have the name {1}' with: aTag ] ]
+		            on: CollationLanguageError
+		            do: [ :error | self fail: error messageText ].
 	self class parse: imported for: tailoring source: aTag.
 	tailoring parser: self
 ]
@@ -388,8 +391,7 @@ CollationRuleParser >> readSet [
 				ifTrue: [
 						position := position + 1.
 						self skipSpace.
-						(self atEnd or: [ self peek = $] ]) ifTrue: [ self failHere: 'A range has no end' ].
-						result addAll: (last + 1 to: self readSetCharacter).
+						result addAll: (self readSetRangeAfter: last).
 						last := nil ]
 				ifFalse: [
 						last := self readSetCharacter.
@@ -404,6 +406,18 @@ CollationRuleParser >> readSetCharacter [
 	^ (self peek = $\
 		   ifTrue: [ self readEscape ]
 		   ifFalse: [ self next ]) asInteger
+]
+
+{ #category : 'reading options' }
+CollationRuleParser >> readSetRangeAfter: first [
+	"Answer the characters of a range that come after its first one."
+
+	| place last |
+	(self atEnd or: [ self peek = $] ]) ifTrue: [ self failHere: 'A range has no end' ].
+	place := position.
+	last := self readSetCharacter.
+	last < first ifTrue: [ self failAt: place with: 'The range ends before it begins' ].
+	^ first + 1 to: last
 ]
 
 { #category : 'reading options' }

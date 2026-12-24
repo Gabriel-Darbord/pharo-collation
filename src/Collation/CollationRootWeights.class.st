@@ -69,14 +69,13 @@ CollationRootWeights >> primaryAfter: primary [
 
 { #category : 'weights before' }
 CollationRootWeights >> primaryBefore: primary [
-	"The weight kept for numbers is not a place for characters. Between the Han characters and what comes before them, only the boundary of their group has a weight."
+	"The weight kept for numbers is not a place for characters. Before the Han characters there is the boundary of their group, and before that boundary a weight that no character has."
 
 	| result |
 	primary >= ImplicitFlag ifTrue: [
 			| number |
 			number := primary - ImplicitFlag bitShift: 0 - ImplicitShift.
 			number = FirstHanNumber ifTrue: [ ^ CollationWeights implicitPrimary: HaniBoundaryNumber ].
-			number = HaniBoundaryNumber ifTrue: [ ^ primary - 1 ].
 			^ primary - (1 bitShift: ImplicitShift) ].
 	result := primary - (1 bitShift: RankShift).
 	^ result = scripts numbers

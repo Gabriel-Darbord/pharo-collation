@@ -73,6 +73,33 @@ CollationSearchTest >> testEmptyPattern [
 ]
 
 { #category : 'tests' }
+CollationSearchTest >> testEveryMark [
+	"Look at all the marks of Unicode, whatever their combining class. A mark with a primary weight counts as a letter at the end of a place, but no place begins with it."
+
+	| count |
+	count := 0.
+	(CollationDataFiles unicode / 'ucd' / 'UnicodeData.txt' readStreamDo: [ :stream | stream upToEnd lines ]) do: [ :line |
+			| fields |
+			fields := line splitOn: $;.
+			fields third first = $M ifTrue: [
+					| mark isLetter |
+					mark := self mark: (Integer readFrom: fields first base: 16).
+					isLetter := (self collator is: mark equalTo: '') not.
+					self assert: 'e' isIn: 'ae' , mark , 'b' at: { {
+							2.
+							(isLetter
+								 ifTrue: [ 2 ]
+								 ifFalse: [ 3 ]) } }.
+					self
+						assert: mark
+						isIn: 'a' , mark
+						at: #(  )
+						for: Collator root.
+					count := count + 1 ] ].
+	self assert: count > 2500
+]
+
+{ #category : 'tests' }
 CollationSearchTest >> testExpansion [
 	"One character of the text can be equal to two, but not to a part of them."
 
@@ -84,13 +111,14 @@ CollationSearchTest >> testExpansion [
 
 { #category : 'tests' }
 CollationSearchTest >> testHangul [
-	"A syllable is not cut."
+	"A syllable is not cut, not even one with the letters of old Korean."
 
 	| ga gag |
 	ga := self mark: 16rAC00.
 	gag := self mark: 16rAC01.
 	self assert: ga isIn: gag , ga at: #( #( 2 2 ) ).
-	self assert: ga isIn: (CollationNormalizer default normalize: gag) at: #(  )
+	self assert: ga isIn: (CollationNormalizer default normalize: gag) at: #(  ).
+	self assert: ga isIn: ga , (self mark: 16rD7CB) at: #(  )
 ]
 
 { #category : 'tests' }
@@ -139,6 +167,16 @@ CollationSearchTest >> testLanguages [
 ]
 
 { #category : 'tests' }
+CollationSearchTest >> testLongText [
+	"The time follows the size of the text, and not its square."
+
+	| text search |
+	text := (String new: 300000 withAll: $b) , 'a'.
+	search := self collator searchFor: 'a'.
+	self should: [ self assert: (search intervalsIn: text) size equals: 1 ] notTakeMoreThan: 3 seconds
+]
+
+{ #category : 'tests' }
 CollationSearchTest >> testMarks [
 	"A mark goes with its letter, and the indexes are those of the text as it is."
 
@@ -161,6 +199,28 @@ CollationSearchTest >> testMarks [
 		isIn: text
 		at: #( #( 2 4 ) )
 		for: Collator root
+]
+
+{ #category : 'tests' }
+CollationSearchTest >> testMarksWithoutCombiningClass [
+	"A sign around a letter, and the anusvara of Devanagari."
+
+	#( #( 16r65 16r20DD ) #( 16r915 16r902 ) ) do: [ :each |
+			| letter text |
+			letter := self mark: each first.
+			text := letter , (self mark: each second).
+			self assert: letter isIn: text at: #( #( 1 2 ) ).
+			self
+				assert: letter
+				isIn: text
+				at: #(  )
+				for: Collator root.
+			self
+				assert: text
+				isIn: letter , text
+				at: #( #( 2 3 ) )
+				for: Collator root ].
+	self assert: 'e' isIn: 'e' , (self mark: 16r200D) , (self mark: 16r301) , 'e' at: #( #( 1 3 ) #( 4 4 ) )
 ]
 
 { #category : 'tests' }

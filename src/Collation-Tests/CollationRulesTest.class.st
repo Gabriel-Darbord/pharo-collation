@@ -48,6 +48,24 @@ CollationRulesTest >> testBefore [
 ]
 
 { #category : 'tests order' }
+CollationRulesTest >> testBeforeHanCharacters [
+	"The place is after the characters of all the other scripts."
+
+	| han seal |
+	han := String with: (Character value: 16r4E00).
+	seal := String with: (Character value: 16r3D000).
+	#( '&[before 1][last regular]<x<y' '&[before 1][top]<x<y' ) do: [ :rules |
+			self
+				assert: {
+						'z'.
+						seal.
+						'x'.
+						'y'.
+						han }
+				areInOrderWith: rules ]
+]
+
+{ #category : 'tests order' }
 CollationRulesTest >> testCanonicalEquivalence [
 
 	| composed |
@@ -73,6 +91,31 @@ CollationRulesTest >> testCommentsAndSpace [
 CollationRulesTest >> testContraction [
 
 	self assert: #( 'c' 'cz' 'h' 'ch' 'Ch' 'CH' 'i' ) areInOrderWith: '&h<ch<<<Ch<<<CH'
+]
+
+{ #category : 'tests order' }
+CollationRulesTest >> testContractionAcrossMarks [
+	"A mark of another class stands between the two characters. The first one can be a character that the table of Unicode does not name."
+
+	| acute dotBelow |
+	acute := String with: (Character value: 16r301).
+	dotBelow := String with: (Character value: 16r323).
+	{
+		'e'.
+		(String with: (Character value: 16r4E00)).
+		(String with: (Character value: 16r4E01)) } do: [ :each |
+			self
+				assert: {
+						'a'.
+						(each , acute).
+						(each , dotBelow , acute).
+						'b' }
+				areInOrderWith: '&a<' , each , acute.
+			self
+				assert: {
+						'b'.
+						(each , dotBelow) }
+				areInOrderWith: '&a<' , each , acute ]
 ]
 
 { #category : 'tests errors' }
@@ -121,6 +164,8 @@ CollationRulesTest >> testErrorsInReset [
 CollationRulesTest >> testErrorsInSets [
 
 	self assert: '[suppressContractions [a-]]' failsAt: 26 with: 'no end'.
+	self assert: '[suppressContractions [z-a]]' failsAt: 26 with: 'ends before'.
+	self assert: '[optimize [ab z-\u0061]]' failsAt: 17 with: 'ends before'.
 	self assert: '[suppressContractions [:Latn:]]' failsAt: 24 with: 'not a character of a set'
 ]
 
