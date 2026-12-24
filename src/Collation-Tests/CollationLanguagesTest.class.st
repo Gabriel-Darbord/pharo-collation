@@ -22,6 +22,14 @@ CollationLanguagesTest >> assert: aTag gives: aString [
 ]
 
 { #category : 'helpers' }
+CollationLanguagesTest >> assert: aClass hasValues: associations [
+	"Compare the packed data without its compression, because the versions of Pharo do not all write the same gzip."
+
+	associations do: [ :each |
+		self assert: (self unpack: (aClass perform: each key) of: each key) equals: (self unpack: each value of: each key) ]
+]
+
+{ #category : 'helpers' }
 CollationLanguagesTest >> assert: aTag kind: aKind gives: aString [
 
 	| language |
@@ -197,7 +205,7 @@ CollationLanguagesTest >> testRulesAreThoseOfTheFiles [
 
 	| generator |
 	generator := CollationLanguagesGenerator on: CollationDataFiles directory cldr: CollationRootData cldrVersion.
-	generator generatedValues do: [ :each | self assert: (CollationLanguageData perform: each key) equals: each value ]
+	self assert: CollationLanguageData hasValues: generator generatedValues
 ]
 
 { #category : 'tests order' }
@@ -231,7 +239,7 @@ CollationLanguagesTest >> testTableIsThatOfTheFiles [
 		             on: CollationDataFiles directory
 		             unicode: CollationRootData unicodeVersion
 		             cldr: CollationRootData cldrVersion.
-	generator generatedValues do: [ :each | self assert: (CollationRootData perform: each key) equals: each value ]
+	self assert: CollationRootData hasValues: generator generatedValues
 ]
 
 { #category : 'tests tag' }
@@ -281,4 +289,12 @@ CollationLanguagesTest >> testWrongTags [
 
 	#( '' 'f' 'français' 'de-' 'de--AT' 'de-u' 'de-u-co-' 'de_é' '1' 'de-AT-CH' ) do: [ :each |
 		self should: [ Collator forLanguage: each ] raise: CollationLanguageError ]
+]
+
+{ #category : 'helpers' }
+CollationLanguagesTest >> unpack: aString of: aSelector [
+
+	^ (aSelector beginsWith: 'packed')
+		  ifTrue: [ (GZipReadStream on: aString base64Decoded) upToEnd ]
+		  ifFalse: [ aString ]
 ]
