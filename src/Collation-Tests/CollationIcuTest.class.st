@@ -75,7 +75,7 @@ CollationIcuTest >> collatorsForEachLevelOf: aCollator [
 				   yourself ])
 ]
 
-{ #category : 'running' }
+{ #category : 'accessing' }
 CollationIcuTest >> defaultTimeLimit [
 
 	^ 20 minutes

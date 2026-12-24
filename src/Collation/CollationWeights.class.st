@@ -129,7 +129,7 @@ CollationWeights class >> isVariant: element [
 	"Answer whether the table of Unicode uses this element only to tell apart two variants of a character. It follows an element with a primary weight."
 
 	^ (element bitShift: 0 - SecondaryShift)
-		  between: SecondaryOfVariants - 16r21 * SecondaryStep + FirstSecondaryOfMarks
+		  between: SecondaryStep * (SecondaryOfVariants - 16r21) + FirstSecondaryOfMarks
 		  and: LastSecondary
 ]
 
@@ -138,8 +138,8 @@ CollationWeights class >> merge: variant into: element [
 	"Answer one element for a character and what makes it a variant."
 
 	| secondary |
-	secondary := (variant bitShift: 0 - SecondaryShift) - FirstSecondaryOfMarks // SecondaryStep + 16r21 - SecondaryOfVariants * 100
-	             + FirstSecondaryOfVariants.
+	secondary := (variant bitShift: 0 - SecondaryShift) - FirstSecondaryOfMarks // SecondaryStep.
+	secondary := 100 * (secondary + 16r21 - SecondaryOfVariants) + FirstSecondaryOfVariants.
 	^ (element bitAnd: SecondaryMask bitInvert) + (secondary bitShift: SecondaryShift)
 ]
 
@@ -164,12 +164,12 @@ CollationWeights class >> primary: primary unicodeSecondary: secondary tertiary:
 	^ self
 		  primary: primary
 		  secondary: (primary = 0
-				   ifTrue: [ secondary - 16r21 * SecondaryStep + FirstSecondaryOfMarks ]
+				   ifTrue: [ SecondaryStep * (secondary - 16r21) + FirstSecondaryOfMarks ]
 				   ifFalse: [ CommonSecondary ])
 		  case: ((self isUppercaseTertiary: tertiary)
 				   ifTrue: [ UppercaseBits ]
 				   ifFalse: [ 0 ])
-		  tertiary: tertiary - 2 * TertiaryStep + CommonTertiary
+		  tertiary: TertiaryStep * (tertiary - 2) + CommonTertiary
 		  quaternary: 0
 ]
 

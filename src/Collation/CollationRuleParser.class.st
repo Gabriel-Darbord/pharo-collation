@@ -119,7 +119,7 @@ CollationRuleParser >> import: aTag [
 
 	| imported |
 	imported := CollationRuleSource current rulesForImport: aTag ifAbsent: [ self fail: 'No rules have the name {1}' with: aTag ].
-	CollationRuleParser parse: imported for: tailoring source: aTag.
+	self class parse: imported for: tailoring source: aTag.
 	tailoring parser: self
 ]
 

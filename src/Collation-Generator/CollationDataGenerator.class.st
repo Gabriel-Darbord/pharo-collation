@@ -294,9 +294,9 @@ CollationDataGenerator >> normalization [
 				nextPutCodePoints: (decompositions at: codePoint).
 			previous := codePoint ].
 	self
-		writeRunsOf:
-			((characters select: [ :fields | (decompositions includesKey: (Integer readFrom: fields first base: 16)) not ]) collect: [
-				 :fields | Integer readFrom: fields fourth ])
+		writeRunsOf: (characters
+				 reject: [ :fields | decompositions includesKey: (Integer readFrom: fields first base: 16) ]
+				 thenCollect: [ :fields | Integer readFrom: fields fourth ])
 		on: writer.
 	self writeDigitsOf: characters on: writer.
 	^ writer
@@ -319,7 +319,7 @@ CollationDataGenerator >> radicalOrder [
 			| block code offset |
 			block := blocks findLast: [ :each | each <= run first ].
 			offset := run first - (next at: block).
-			code := run size - 1 * blocks size + block - 1 * 2.
+			code := 2 * (blocks size * (run size - 1) + block - 1).
 			offset = 0
 				ifTrue: [ writer nextPut: code ]
 				ifFalse: [
@@ -387,7 +387,10 @@ CollationDataGenerator >> readGroupNamesIn: lines [
 	names := OrderedCollection new.
 	lines do: [ :line |
 			(line beginsWith: '[top_byte') ifTrue: [
-					((line substrings: String space , String tab , ']') allButFirst: 2) do: [ :word |
+					((line substrings: {
+							  Character space.
+							  Character tab.
+							  $] }) allButFirst: 2) do: [ :word |
 							| name |
 							name := special at: word ifAbsent: [ word ].
 							((name anySatisfy: [ :each | each isLowercase ]) and: [ (names includes: name) not ]) ifTrue: [ names add: name ] ] ] ].

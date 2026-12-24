@@ -100,7 +100,7 @@ CollationLanguageTag >> localesToTry [
 		         language.
 		         script.
 		         region } , variants.
-	^ ((parts size to: 1 by: -1) collect: [ :size | self localeWith: (parts first: size) ]) asOrderedCollection removeDuplicates
+	^ ((parts size to: 1 by: -1) collect: [ :size | self localeWith: (parts first: size) ] as: OrderedCollection) removeDuplicates
 ]
 
 { #category : 'private' }

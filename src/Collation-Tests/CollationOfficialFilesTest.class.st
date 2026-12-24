@@ -11,9 +11,9 @@ Class {
 	#tag : 'Conformance'
 }
 
-{ #category : 'running' }
+{ #category : 'helpers' }
 CollationOfficialFilesTest >> check: aFileReference with: aCollator count: aNumber [
-	"The levels of the collator tell most lines apart. The code points, in the form D, tell the others."
+	"The four levels tell most lines apart. For the others, the strength `identical` compares the code points, in the form D."
 
 	| strings wrong |
 	strings := self stringsIn: aFileReference.
@@ -22,13 +22,13 @@ CollationOfficialFilesTest >> check: aFileReference with: aCollator count: aNumb
 	self assertEmpty: (wrong collect: [ :index | (strings at: index) asArray collect: [ :each | each asInteger printStringHex ] ])
 ]
 
-{ #category : 'running' }
+{ #category : 'accessing' }
 CollationOfficialFilesTest >> defaultTimeLimit [
 
 	^ 10 minutes
 ]
 
-{ #category : 'running' }
+{ #category : 'helpers' }
 CollationOfficialFilesTest >> stringsIn: aFileReference [
 
 	^ (aFileReference readStreamDo: [ :stream | stream upToEnd lines ])
@@ -44,6 +44,7 @@ CollationOfficialFilesTest >> testNonIgnorable [
 		check: CollationDataFiles unicode / 'uca' / 'CollationTest_NON_IGNORABLE_SHORT.txt'
 		with: (Collator ducet
 				 shifted: false;
+				 strength: #identical;
 				 yourself)
 		count: 212066
 ]
@@ -51,7 +52,12 @@ CollationOfficialFilesTest >> testNonIgnorable [
 { #category : 'tests' }
 CollationOfficialFilesTest >> testNonIgnorableOfCLDR [
 
-	self check: CollationDataFiles cldr / 'uca' / 'CollationTest_CLDR_NON_IGNORABLE_SHORT.txt' with: Collator root count: 210186
+	self
+		check: CollationDataFiles cldr / 'uca' / 'CollationTest_CLDR_NON_IGNORABLE_SHORT.txt'
+		with: (Collator root
+				 strength: #identical;
+				 yourself)
+		count: 210186
 ]
 
 { #category : 'tests' }
@@ -60,7 +66,7 @@ CollationOfficialFilesTest >> testShifted [
 	self
 		check: CollationDataFiles unicode / 'uca' / 'CollationTest_SHIFTED_SHORT.txt'
 		with: (Collator ducet
-				 strength: #quaternary;
+				 strength: #identical;
 				 yourself)
 		count: 212066
 ]
@@ -72,7 +78,7 @@ CollationOfficialFilesTest >> testShiftedOfCLDR [
 		check: CollationDataFiles cldr / 'uca' / 'CollationTest_CLDR_SHIFTED_SHORT.txt'
 		with: (Collator root
 				 shifted: true;
-				 strength: #quaternary;
+				 strength: #identical;
 				 yourself)
 		count: 210186
 ]

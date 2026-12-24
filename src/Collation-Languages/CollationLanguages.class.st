@@ -2,7 +2,7 @@
 I know the orders of the languages of CLDR. I read the rules of a language when somebody first asks for it, and I keep its table.
 
 ```smalltalk
-(CollationLanguages default kindsOf: 'de') asArray. ""#('eor' 'phonebook' 'search' 'standard')""
+(CollationLanguages default kindsOf: 'de') asArray. ""#('emoji' 'eor' 'phonebook' 'search' 'standard')""
 ```
 
 kinds: for each file of CLDR, the names of the kinds of order that it has. A file without any says that the root order is right for the language.

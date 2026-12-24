@@ -26,7 +26,7 @@ CollationContext class >> elements: anArray [
 		  yourself
 ]
 
-{ #category : 'changing' }
+{ #category : 'accessing' }
 CollationContext >> at: aString put: anArray [
 	"Give elements to me, followed by aString."
 

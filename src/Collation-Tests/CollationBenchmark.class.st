@@ -75,6 +75,54 @@ CollationBenchmark >> report [
 			  self tablesToLoad do: [ :each | self write: 'Load ' , each key time: (self timeToLoad: each value) on: stream ] ]
 ]
 
+{ #category : 'measuring' }
+CollationBenchmark >> sizeOf: anObject seen: aSet [
+	"Add the sizes of the objects that anObject leads to, without the classes and what aSet has."
+
+	| waiting size |
+	waiting := OrderedCollection with: anObject.
+	size := 0.
+	[ waiting isEmpty ] whileFalse: [
+			| object |
+			object := waiting removeLast.
+			(object isNil or: [ object class isImmediateClass or: [ object isClass or: [ aSet includes: object ] ] ]) ifFalse: [
+					aSet add: object.
+					size := size + object sizeInMemory.
+					object class isBits ifFalse: [
+							1 to: object class instSize do: [ :each | waiting add: (object instVarAt: each) ].
+							1 to: object basicSize do: [ :each | waiting add: (object basicAt: each) ] ] ] ].
+	^ size
+]
+
+{ #category : 'measuring' }
+CollationBenchmark >> sizes [
+	"Answer the bytes that the tables take in the image, by name. What a language shares with the root order counts for the root order."
+
+	| root |
+	Collator resetTables.
+	root := IdentitySet new.
+	^ {
+		  ('the packed root data' -> (self
+			    sizeOf: (CollationRootData class selectors
+					     select: [ :each | each beginsWith: 'packed' ]
+					     thenCollect: [ :each | CollationRootData perform: each ])
+			    seen: IdentitySet new)).
+		  ('the packed rules of all languages' -> (self
+			    sizeOf: (CollationLanguageData class selectors
+					     select: [ :each | each beginsWith: 'packed' ]
+					     thenCollect: [ :each | CollationLanguageData perform: each ])
+			    seen: IdentitySet new)).
+		  ('the root order' -> (self
+			    sizeOf: {
+					    CollationTable root.
+					    CollationNormalizer default.
+					    CollationTable root rootWeights }
+			    seen: root)).
+		  ('Swedish' -> (self sizeOf: (Collator forLanguage: 'sv') table seen: root)).
+		  ('Chinese by pinyin' -> (self sizeOf: (Collator forLanguage: 'zh') table seen: root)).
+		  ('Chinese by stroke' -> (self sizeOf: (Collator forLanguage: 'zh-Hant') table seen: root)) }
+]
+
 { #category : 'accessing' }
 CollationBenchmark >> syllables [
 

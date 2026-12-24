@@ -79,17 +79,17 @@ CollationElementReader >> add: element [
 CollationElementReader >> addNumber: digits [
 	"The first weight has the size and the first digit. A size of 255 or more has weights of its own, after one that is greater than those of all shorter numbers."
 
-	| start count sizes |
+	| start length sizes |
 	start := 1.
 	[ start < digits size and: [ (digits at: start) = 0 ] ] whileTrue: [ start := start + 1 ].
-	count := digits size - start + 1.
-	count < 255
-		ifTrue: [ self addNumericWeight: (count bitShift: 6) + (digits at: start) ]
+	length := digits size - start + 1.
+	length < 255
+		ifTrue: [ self addNumericWeight: (length bitShift: 6) + (digits at: start) ]
 		ifFalse: [
 				sizes := OrderedCollection new.
-				[ count > 0 ] whileTrue: [
-						sizes addFirst: (count bitAnd: 16r1FFF).
-						count := count bitShift: -13 ].
+				[ length > 0 ] whileTrue: [
+						sizes addFirst: (length bitAnd: 16r1FFF).
+						length := length bitShift: -13 ].
 				self addNumericWeight: (255 bitShift: 6) + sizes size.
 				sizes do: [ :each | self addNumericWeight: 1 + each ].
 				start := start - 1 ].

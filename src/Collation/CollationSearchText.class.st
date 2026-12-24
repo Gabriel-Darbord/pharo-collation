@@ -92,7 +92,7 @@ CollationSearchText >> mask: anInteger [
 	mask := anInteger
 ]
 
-{ #category : 'reading' }
+{ #category : 'contractions' }
 CollationSearchText >> moveToPosition: markIndex [
 
 	| place |

@@ -113,19 +113,19 @@ CollationLanguagesGenerator >> dataOf: aString [
 { #category : 'reading rules' }
 CollationLanguagesGenerator >> defaultKindIn: aFileReference [
 
-	| parts |
+	| parts kind |
 	parts := (self contentsOf: aFileReference) splitOn: '<defaultCollation>'.
-	parts size > 1 ifTrue: [
-			| kind |
-			kind := parts second copyUpTo: $<.
-			kind = 'standard' ifFalse: [ defaultKinds at: aFileReference basenameWithoutExtension put: kind ] ]
+	parts size > 1 ifFalse: [ ^ self ].
+	kind := parts second copyUpTo: $<.
+	kind = 'standard' ifFalse: [ defaultKinds at: aFileReference basenameWithoutExtension put: kind ]
 ]
 
 { #category : 'generating' }
 CollationLanguagesGenerator >> generate [
 
-	(CollationLanguageData class selectors select: [ :each | each beginsWith: 'packedRules' ]) do: [ :each |
-		CollationLanguageData class removeSelector: each ].
+	CollationLanguageData class selectors
+		select: [ :each | each beginsWith: 'packedRules' ]
+		thenDo: [ :each | CollationLanguageData class removeSelector: each ].
 	self generatedValues do: [ :each | self compile: each key value: each value ].
 	Collator resetTables
 ]
@@ -194,7 +194,7 @@ CollationLanguagesGenerator >> parents [
 { #category : 'reading rules' }
 CollationLanguagesGenerator >> readFiles [
 
-	((cldr / 'collation') files select: [ :each | each extension = 'xml' ]) do: [ :each |
+	(cldr / 'collation') files select: [ :each | each extension = 'xml' ] thenDo: [ :each |
 			locales add: each basenameWithoutExtension.
 			self rulesIn: each do: [ :kind :isProposed :text |
 				isProposed ifFalse: [ rules at: each basenameWithoutExtension , ' ' , kind put: (self compact: text) ] ].
