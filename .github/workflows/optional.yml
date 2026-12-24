@@ -1,0 +1,72 @@
+name: Optional CI
+
+# The jobs no merge waits for: Pharo 15, the development version, which can
+# break from upstream, and the long comparison with ICU, which downloads a
+# release of ICU. They run on the same changes as CI and show on the pull
+# request, but a failure fails neither this run nor a merge.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    uses: ./.github/workflows/changes.yml
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.pharo == 'true'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        smalltalk: [ Pharo64-15 ]
+    name: ${{ matrix.smalltalk }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hpi-swa/setup-smalltalkCI@bd371622e26479466c994aa017a562df71b26957 # 1.6.4
+        with:
+          smalltalk-image: ${{ matrix.smalltalk }}
+      - run: smalltalkci -s ${{ matrix.smalltalk }}
+        shell: bash
+        timeout-minutes: 15
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # The same tests as CI, with 6,000 strings for each language and each set of
+  # options in place of the short lists of data/icu.
+  icu:
+    needs: changes
+    if: needs.changes.outputs.pharo == 'true'
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    name: Long lists of ICU 79.1
+    env:
+      SMALLTALK: Pharo64-14
+      ICU: https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-Ubuntu24.04-x64.tgz
+      ICU_SHA256: 9ceb5bd2f8f876972ac2a48f6471ab10be45cf98d7d5db6d9fce055f4840e47f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sort the lists with ICU
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/icu.tgz" "$ICU"
+          echo "$ICU_SHA256  $RUNNER_TEMP/icu.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/icu.tgz" -C "$RUNNER_TEMP"
+          scripts/compare/icu/make.sh "$RUNNER_TEMP/icu/usr/local" "$RUNNER_TEMP/lists" 6000 6000
+          echo "COLLATION_ICU_LISTS=$RUNNER_TEMP/lists" >> "$GITHUB_ENV"
+      - uses: hpi-swa/setup-smalltalkCI@bd371622e26479466c994aa017a562df71b26957 # 1.6.4
+        with:
+          smalltalk-image: ${{ env.SMALLTALK }}
+      - run: smalltalkci -s "$SMALLTALK"
+        shell: bash
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
